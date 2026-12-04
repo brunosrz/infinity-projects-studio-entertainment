@@ -20,6 +20,8 @@ describe('site header', () => {
     render(<SiteHeader active="home" />);
 
     const wordmark = screen.getByRole('link', { name: m.site_logo_aria() });
+    expect(wordmark).toHaveAttribute('href', '/');
+    expect(wordmark).toHaveClass('cursor-pointer');
     const brandLines = Array.from(
       wordmark.querySelectorAll('.brand-wordmark > span'),
     ).map((line) => line.textContent);

@@ -49,9 +49,9 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
     <header className="border-line bg-page/80 sticky top-0 z-30 border-b backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-[1160px] items-center justify-between sm:h-[72px]">
         <a
-          href={localizeHref('/')}
+          href={localizeHref(paths.home)}
           aria-label={m.site_logo_aria()}
-          className="flex items-center gap-2.5"
+          className="flex cursor-pointer items-center gap-2.5"
         >
           <BrandWordmark />
         </a>
