@@ -16,19 +16,28 @@ describe('Infinity Projects brand assets', () => {
     expect(favicon).not.toContain('<text');
   });
 
-  it.each(['pt', 'en'] as const)(
-    'includes the IP mark and brand palette in the %s social card',
-    (locale) => {
+  it.each([
+    ['pt', 'ESTÚDIO INDEPENDENTE DE JOGOS'],
+    ['en', 'INDEPENDENT GAME DEVELOPMENT STUDIO'],
+  ] as const)(
+    'matches the current home hero in the %s social card',
+    (locale, eyebrow) => {
       const card = readFileSync(
         `${publicDirectory}/social-card-${locale}.svg`,
         'utf8',
       );
 
-      expect(card).toContain('translate(780 155) scale(5)');
-      expect(card).toContain('M17.5 17h4v30h-4z');
-      expect(card).not.toContain('>IP</text>');
-      expect(card).toContain('#70bdff');
+      expect(card).toContain('IMAGINE.');
+      expect(card).toContain('CREATE.');
+      expect(card).toContain('EXPERIENCE.');
+      expect(card).toContain(eyebrow);
+      expect(card).toContain('INFINITY');
+      expect(card).toContain('PROJECTS');
+      expect(card).toContain("'Barlow Condensed'");
+      expect(card).toContain('#00c9ff');
       expect(card).toContain('#3399ff');
+      expect(card).not.toContain('CRIE.');
+      expect(card).not.toContain('VIVA.');
     },
   );
 });
