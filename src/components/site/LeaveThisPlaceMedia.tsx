@@ -1,8 +1,5 @@
 import { m } from '../../paraglide/messages.js';
-import {
-  leaveThisPlaceVideoEmbedUrl,
-  leaveThisPlaceVideoUrl,
-} from './site-config';
+import { leaveThisPlaceVideoEmbedUrl } from './site-config';
 
 const galleryImages = [
   {
@@ -40,18 +37,10 @@ export function LeaveThisPlaceMedia() {
             <p className="text-blue font-mono text-[10px] tracking-[.28em]">
               {m.game_leave_trailer_label()}
             </p>
-            <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mt-4">
               <h2 className="font-display text-3xl leading-tight font-bold sm:text-4xl">
                 {m.game_leave_trailer_title()}
               </h2>
-              <a
-                href={leaveThisPlaceVideoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-blue hover:text-ink text-sm transition-colors"
-              >
-                {m.game_leave_trailer_open()}
-              </a>
             </div>
           </div>
           <div aria-hidden="true" className="hidden lg:block" />

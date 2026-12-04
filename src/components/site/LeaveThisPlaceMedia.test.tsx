@@ -39,6 +39,9 @@ describe('LeaveThisPlaceMedia', () => {
       'https://www.youtube-nocookie.com/embed/O49sXyvO4YE?rel=0',
     );
     expect(
+      screen.queryByRole('link', { name: /youtube/i }),
+    ).not.toBeInTheDocument();
+    expect(
       video.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(sideCopy.parentElement).toBe(videoDetailsLayout);
