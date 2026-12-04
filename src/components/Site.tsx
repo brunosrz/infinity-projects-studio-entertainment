@@ -161,7 +161,7 @@ export function SiteFooter() {
         </a>
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>
         <div className="text-subtle flex items-center gap-4 text-xs">
-          <span>© {new Date().getFullYear()}</span>
+          <span>{m.footer_copyright()}</span>
         </div>
       </div>
     </footer>

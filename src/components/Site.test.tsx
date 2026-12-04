@@ -44,6 +44,7 @@ describe('site header', () => {
     expect(wordmark).toHaveClass('brand-wordmark-compact');
     expect(wordmark).toHaveTextContent('INFINITYPROJECTSSTUDIO ENTERTAINMENT');
     expect(container).not.toHaveTextContent('Voltar ao topo');
+    expect(container).toHaveTextContent(m.footer_copyright());
   });
 
   it('provides the PT / EN switch and preserves the current route', () => {
