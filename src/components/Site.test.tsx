@@ -149,6 +149,16 @@ describe('home hero actions', () => {
     expect(document.body).not.toHaveTextContent('IPESTÚDIO INDEPENDENTE');
     expect(document.body).not.toHaveTextContent('ROLE PARA EXPLORAR');
   });
+
+  it('limits hero-to-projects spacing to 48px per section', () => {
+    render(<HomePage />);
+
+    const hero = document.getElementById('inicio');
+    const projects = hero?.nextElementSibling;
+
+    expect(hero).toHaveClass('pb-12');
+    expect(projects).toHaveClass('pt-12');
+  });
 });
 
 describe('studio banner identity', () => {
