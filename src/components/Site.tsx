@@ -64,33 +64,29 @@ export function SiteHeader({ active }: { active: PageKey }) {
               {item.label}
             </a>
           ))}
-          <a
-            href={localizeHref(paths[active], { locale: otherLocale })}
-            aria-label={m.language_switch_aria({
-              current: locale,
-              target: otherLocale,
-            })}
-            className="border-line text-muted hover:border-blue hover:text-blue rounded-full border px-3 py-2 font-mono text-[10px] tracking-widest transition"
-          >
-            {otherLocale.toUpperCase()}
-          </a>
         </nav>
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3">
           <a
             href={localizeHref(paths[active], { locale: otherLocale })}
             aria-label={m.language_switch_aria({
-              current: locale,
-              target: otherLocale,
+              current: locale === 'en' ? 'English' : 'Português',
+              target: otherLocale === 'en' ? 'English' : 'Português',
             })}
-            className="border-line text-muted rounded-full border px-3 py-2 font-mono text-[10px] tracking-widest"
+            className="locale-toggle"
           >
-            {otherLocale.toUpperCase()}
+            <span aria-hidden="true">{locale === 'pt' ? 'PT' : 'EN'}</span>
+            <span className="locale-toggle-divider" aria-hidden="true">
+              /
+            </span>
+            <span className="locale-toggle-next" aria-hidden="true">
+              {otherLocale === 'pt' ? 'PT' : 'EN'}
+            </span>
           </a>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            className="border-line text-muted grid size-10 place-items-center rounded-full border"
+            className="border-line text-muted grid size-10 place-items-center rounded-full border md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>

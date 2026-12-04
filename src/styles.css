@@ -52,6 +52,37 @@ a {
   background: var(--blue);
 }
 
+.locale-toggle {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  padding: 0 0.65rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  transition: border-color 160ms ease;
+}
+
+.locale-toggle:hover {
+  border-color: var(--blue);
+}
+
+.locale-toggle-divider,
+.locale-toggle-next {
+  color: var(--subtle);
+}
+
+.locale-toggle-next {
+  color: var(--blue);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
