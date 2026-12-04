@@ -29,9 +29,9 @@ describe('LeaveThisPlaceMedia', () => {
     const gallery = screen.getByRole('list', {
       name: m.game_leave_gallery_title(),
     });
-    const details = screen
-      .getByText(m.game_leave_genre_value())
-      .closest('aside');
+    const companionImage = screen.getByRole('img', {
+      name: m.game_leave_video_visual_alt(),
+    });
     const videoDetailsLayout =
       video.parentElement?.parentElement?.parentElement;
 
@@ -42,7 +42,12 @@ describe('LeaveThisPlaceMedia', () => {
     expect(
       video.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(details?.parentElement).toBe(videoDetailsLayout);
+    expect(companionImage.closest('figure')?.parentElement).toBe(
+      videoDetailsLayout,
+    );
+    expect(
+      screen.queryByText(m.game_leave_genre_value()),
+    ).not.toBeInTheDocument();
     expect(videoDetailsLayout).toHaveClass(
       'lg:grid-cols-[minmax(0,1.5fr)_minmax(17rem,1fr)]',
     );

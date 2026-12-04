@@ -30,6 +30,14 @@ describe('GameDetailPage', () => {
         'https://infinity-projects-studio.itch.io/leave-this-place/purchase',
       ),
     );
+    const detailsCard = screen
+      .getByText(m.game_leave_genre_value())
+      .closest('aside');
+    const aboutSection = screen
+      .getByRole('heading', { name: m.game_leave_about_title() })
+      .closest('section');
+    expect(detailsCard?.closest('section')).toBe(aboutSection);
+    expect(detailsCard).toHaveClass('p-6', 'sm:p-8');
     expect(
       screen.getByRole('heading', {
         name: new RegExp(

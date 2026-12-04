@@ -43,7 +43,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
         visual={<GameHeroVisual game={game} />}
       />
       <section className="mx-auto grid max-w-[1160px] gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,.38fr)] lg:gap-14">
-        <div className={leave ? 'lg:col-span-2' : undefined}>
+        <div>
           <p className="text-blue font-mono text-[10px] tracking-[.28em]">
             {leave ? m.game_leave_about_label() : m.game_tank_about_label()}
           </p>
@@ -70,7 +70,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
             </>
           )}
         </div>
-        {!leave && <GameDetailsCard game="tank" />}
+        <GameDetailsCard game={game} />
       </section>
       {leave && <LeaveThisPlaceMedia />}
       <StudioBanner
