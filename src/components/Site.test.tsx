@@ -43,6 +43,7 @@ describe('site header', () => {
 
     expect(wordmark).toHaveClass('brand-wordmark-compact');
     expect(wordmark).toHaveTextContent('INFINITYPROJECTSSTUDIO ENTERTAINMENT');
+    expect(container).not.toHaveTextContent('Voltar ao topo');
   });
 
   it('provides the PT / EN switch and preserves the current route', () => {
@@ -145,6 +146,7 @@ describe('home hero actions', () => {
     expect(document.body).not.toHaveTextContent('JOGOS NO PORTFÓLIO');
     expect(document.body).not.toHaveTextContent('MUNDOS PARA EXPLORAR');
     expect(document.body).not.toHaveTextContent('IPESTÚDIO INDEPENDENTE');
+    expect(document.body).not.toHaveTextContent('ROLE PARA EXPLORAR');
   });
 });
 

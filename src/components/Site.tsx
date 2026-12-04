@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Infinity as InfinitySymbol,
@@ -162,9 +161,6 @@ export function SiteFooter() {
         </a>
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>
         <div className="text-subtle flex items-center gap-4 text-xs">
-          <a href="#main" className="hover:text-ink transition">
-            {m.back_to_top()}
-          </a>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
@@ -337,17 +333,6 @@ export function StudioBanner({
         </div>
       </div>
     </section>
-  );
-}
-
-export function ScrollCue({ label }: { label: string }) {
-  return (
-    <div className="text-subtle mt-14 flex items-center gap-3 font-mono text-[9px] tracking-[.26em]">
-      <span className="border-line text-blue grid size-9 place-items-center rounded-full border">
-        <ArrowDown size={14} />
-      </span>
-      {label}
-    </div>
   );
 }
 

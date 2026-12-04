@@ -3,12 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { m } from '../paraglide/messages.js';
 import { localizeHref } from '../paraglide/runtime.js';
 import { getPageMeta } from '../utils/page-meta';
-import {
-  GameCard,
-  ScrollCue,
-  SiteLayout,
-  StudioBanner,
-} from '../components/Site';
+import { GameCard, SiteLayout, StudioBanner } from '../components/Site';
 
 export const Route = createFileRoute('/')({
   head: () => getPageMeta('/', m.home_meta_title(), m.home_meta_description()),
@@ -100,9 +95,6 @@ export function HomePage() {
               CREATIVE STUDIO
             </span>
           </div>
-        </div>
-        <div className="mx-auto mt-4 w-[calc(100%-2rem)] max-w-[1160px] lg:mt-0">
-          <ScrollCue label={m.home_scroll()} />
         </div>
       </section>
       <section className="mx-auto max-w-[1160px] px-5 py-20 sm:px-8 lg:py-28">
