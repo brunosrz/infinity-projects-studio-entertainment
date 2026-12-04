@@ -18,8 +18,8 @@ function AboutPage() {
         after={m.about_title_after()}
         copy={m.about_intro()}
       />
-      <div className="mx-auto max-w-[1160px] px-5 py-10 sm:px-8 lg:py-16">
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
           <div>
             <SectionLabel>01 / INFINITY PROJECTS</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
@@ -31,7 +31,7 @@ function AboutPage() {
             <p>{m.about_who_body_two()}</p>
           </div>
         </section>
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
+        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
           <div>
             <SectionLabel>{m.about_section_craft()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
@@ -43,7 +43,7 @@ function AboutPage() {
             <p>{m.about_what_body_two()}</p>
           </div>
         </section>
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
+        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
           <div>
             <SectionLabel>{m.about_section_future()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
@@ -55,7 +55,7 @@ function AboutPage() {
             <p>{m.about_vision_body_two()}</p>
           </div>
         </section>
-        <section className="grid gap-10 py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
+        <section className="grid gap-10 py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
           <div>
             <SectionLabel>{m.about_section_promise()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">

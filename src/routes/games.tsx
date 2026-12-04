@@ -24,7 +24,7 @@ function GamesPage() {
         after={m.games_hero_title_after()}
         copy={m.games_hero_copy()}
       />
-      <section className="mx-auto max-w-[1160px] px-5 py-20 sm:px-8 lg:py-28">
+      <section className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
         <div className="mb-10 max-w-2xl">
           <p className="text-blue font-mono text-[10px] tracking-[.28em]">
             {m.games_catalog_label()}

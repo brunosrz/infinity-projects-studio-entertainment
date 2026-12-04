@@ -202,10 +202,10 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="border-line relative isolate overflow-hidden border-b px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+    <section className="border-line relative isolate overflow-hidden border-b px-5 py-12 sm:px-8">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(250,250,250,.15)_1px,transparent_1px)] bg-[size:22px_22px] opacity-[.12]" />
       <div className="border-blue/10 after:border-blue/10 absolute -top-24 -right-20 -z-10 size-[32rem] rounded-full border after:absolute after:inset-10 after:rounded-full after:border" />
-      <div className="mx-auto grid min-h-[min(72svh,760px)] max-w-[1160px] content-center gap-8 md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-12">
+      <div className="mx-auto grid max-w-[1160px] gap-8 md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-12">
         <p className="text-blue font-mono text-[10px] tracking-[.3em]">
           {label}
         </p>
@@ -214,7 +214,7 @@ export function PageHero({
           <br />
           <span className="text-blue">{after}</span>
         </h1>
-        <div className="md:pt-20">
+        <div>
           <p className="text-muted max-w-2xl text-sm leading-7 sm:text-base">
             {copy}
           </p>
@@ -294,7 +294,7 @@ export function StudioBanner({
   link?: { href: string; text: string };
 }) {
   return (
-    <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+    <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-12 sm:px-8 lg:px-12">
       <div className="border-blue/10 absolute -top-40 -right-16 -z-10 grid size-[34rem] place-items-center rounded-full border shadow-[0_0_100px_rgba(51,153,255,.06)]">
         <InfinitySymbol
           aria-hidden="true"

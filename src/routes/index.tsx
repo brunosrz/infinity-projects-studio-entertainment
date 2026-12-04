@@ -13,10 +13,7 @@ export const Route = createFileRoute('/')({
 export function HomePage() {
   return (
     <SiteLayout active="home">
-      <section
-        id="inicio"
-        className="relative isolate overflow-hidden pt-14 pb-12 sm:pt-16"
-      >
+      <section id="inicio" className="relative isolate overflow-hidden py-12">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_76%_12%,rgba(51,153,255,.1),transparent_42%),radial-gradient(ellipse_at_12%_56%,rgba(51,153,255,.045),transparent_45%)]" />
         <div className="border-blue/10 after:border-blue/10 pointer-events-none absolute top-1/2 -right-60 -z-10 size-[min(80vw,900px)] -translate-y-1/2 rounded-full border after:absolute after:inset-[12%] after:rounded-full after:border" />
         <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[1160px] items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
@@ -97,7 +94,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[1160px] px-5 pt-12 pb-20 sm:px-8 sm:pt-12 lg:pb-28">
+      <section className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-blue font-mono text-[10px] tracking-[.28em]">

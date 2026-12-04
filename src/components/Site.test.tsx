@@ -6,6 +6,7 @@ import { m } from '../paraglide/messages.js';
 import { HomePage } from '../routes/index';
 import {
   ContactEmailCard,
+  PageHero,
   SiteFooter,
   SiteHeader,
   SiteLayout,
@@ -161,12 +162,39 @@ describe('home hero actions', () => {
     const hero = document.getElementById('inicio');
     const projects = hero?.nextElementSibling;
 
-    expect(hero).toHaveClass('pb-12');
-    expect(projects).toHaveClass('pt-12');
+    expect(hero).toHaveClass('py-12');
+    expect(projects).toHaveClass('py-12');
   });
 });
 
 describe('studio banner identity', () => {
+  it('keeps shared route sections within 48px vertical padding', () => {
+    const { container, rerender } = render(
+      <PageHero
+        label="STUDIO"
+        before="Build"
+        after="worlds"
+        copy="Studio description."
+      />,
+    );
+
+    expect(container.querySelector('section')).toHaveClass('py-12');
+    expect(container.querySelector('.mx-auto.grid')).not.toHaveClass(
+      'min-h-[min(72svh,760px)]',
+    );
+
+    rerender(
+      <StudioBanner
+        before="Ideas"
+        middle=""
+        after="become games"
+        copy="A studio description."
+        label="STUDIO"
+      />,
+    );
+    expect(container.querySelector('section')).toHaveClass('py-12');
+  });
+
   it('renders a subtle infinity symbol behind the banner content', () => {
     const { container } = render(
       <StudioBanner
