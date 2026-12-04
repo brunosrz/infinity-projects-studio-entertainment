@@ -38,26 +38,40 @@ export function ContactHeroVisual() {
               aria-hidden="true"
               className="bg-blue/10 absolute inset-[15%] rotate-45 rounded-[1.6rem]"
             />
-            <Gamepad2
-              aria-hidden="true"
-              className="text-blue-strong relative z-10 h-[48%] w-[48%] stroke-[1.25]"
-            />
+            <div
+              data-testid="hero-symbol-tile"
+              className="border-blue/20 relative z-10 grid size-[62%] rotate-[-4deg] place-items-center rounded-[1.8rem] border bg-[linear-gradient(145deg,rgba(51,153,255,.2),rgba(15,22,31,.94))] shadow-[0_16px_48px_rgba(0,0,0,.3),0_0_34px_rgba(51,153,255,.12)]"
+            >
+              <Gamepad2
+                aria-hidden="true"
+                className="h-[72%] w-[72%] text-[#83c2ff] drop-shadow-[0_0_14px_rgba(51,153,255,.18)]"
+                strokeWidth={1.8}
+              />
+            </div>
             <span className="bg-blue absolute right-[15%] bottom-[20%] size-2 rounded-full shadow-[0_0_14px_rgba(51,153,255,.9)]" />
             <span className="absolute bottom-[8%] font-mono text-[7px] tracking-[.26em] text-white/55 sm:text-[8px]">
               {m.contact_hero_visual_title()}
             </span>
           </div>
         </div>
-        <div className="bg-surface-raised border-line absolute top-[13%] right-[2%] flex size-14 rotate-6 items-center justify-center rounded-2xl border shadow-xl sm:size-16">
+        <div
+          data-testid="hero-symbol-tile"
+          className="border-blue/20 absolute top-[13%] right-[2%] flex size-14 rotate-6 items-center justify-center rounded-2xl border bg-[linear-gradient(145deg,rgba(51,153,255,.16),rgba(22,24,30,.98))] shadow-[0_12px_32px_rgba(0,0,0,.3),0_0_22px_rgba(51,153,255,.08)] sm:size-16"
+        >
           <Crosshair
             aria-hidden="true"
-            className="text-blue size-7 sm:size-8"
+            className="size-7 text-[#83c2ff] drop-shadow-[0_0_10px_rgba(51,153,255,.24)] sm:size-8"
+            strokeWidth={1.8}
           />
         </div>
-        <div className="bg-surface-raised border-line absolute bottom-[12%] left-[3%] flex size-12 -rotate-6 items-center justify-center rounded-2xl border shadow-xl sm:size-14">
+        <div
+          data-testid="hero-symbol-tile"
+          className="border-blue/20 absolute bottom-[12%] left-[3%] flex size-12 -rotate-6 items-center justify-center rounded-2xl border bg-[linear-gradient(145deg,rgba(0,201,255,.14),rgba(22,24,30,.98))] shadow-[0_12px_32px_rgba(0,0,0,.3),0_0_22px_rgba(0,201,255,.08)] sm:size-14"
+        >
           <Sparkles
             aria-hidden="true"
-            className="size-6 text-[#00c9ff] sm:size-7"
+            className="size-6 text-[#69dfff] drop-shadow-[0_0_10px_rgba(0,201,255,.24)] sm:size-7"
+            strokeWidth={1.8}
           />
         </div>
         <span
