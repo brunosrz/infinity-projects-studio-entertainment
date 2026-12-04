@@ -15,6 +15,9 @@ describe('GameDetailPage', () => {
     expect(
       screen.getByRole('heading', { name: /LEAVE THISPLACE\./ }),
     ).toBeTruthy();
+    expect(
+      screen.getByRole('img', { name: m.game_leave_image_alt() }),
+    ).toHaveAttribute('src', '/game-art/leave-this-place-pt.png');
     expect(screen.getByText(m.game_leave_about_question())).toBeTruthy();
     expect(
       screen.getByRole('list', { name: m.game_leave_gallery_title() }),
@@ -73,7 +76,7 @@ describe('GameDetailPage', () => {
     ).toBeNull();
     expect(
       screen.getByRole('img', { name: m.game_tank_image_alt() }),
-    ).toHaveAttribute('src', '/game-art/tank-pt.svg');
+    ).toHaveAttribute('src', '/game-art/tank-pt.png');
   });
 
   it('renders the English Leave This Place page and its English artwork', () => {
@@ -88,7 +91,7 @@ describe('GameDetailPage', () => {
       screen.getByRole('img', {
         name: 'Pixel art underground scene from Leave This Place',
       }),
-    ).toHaveAttribute('src', '/game-art/leave-this-place-en.svg');
+    ).toHaveAttribute('src', '/game-art/leave-this-place-en.png');
   });
 
   it('renders the English Tank cancellation status and English artwork', () => {
@@ -100,6 +103,6 @@ describe('GameDetailPage', () => {
       screen.getByRole('img', {
         name: "Tank title screen with the game's pixel art environment",
       }),
-    ).toHaveAttribute('src', '/game-art/tank-en.svg');
+    ).toHaveAttribute('src', '/game-art/tank-en.png');
   });
 });

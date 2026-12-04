@@ -111,8 +111,8 @@ def main() -> None:
                 [
                     "rsvg-convert",
                     "--format=png",
-                    "--width=1200",
-                    "--height=853",
+                    "--width=1800",
+                    "--height=1280",
                     f"--output={OUTPUT / f'{name}-{locale}.png'}",
                     str(source),
                 ],

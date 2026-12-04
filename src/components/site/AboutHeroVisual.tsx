@@ -21,18 +21,22 @@ export function AboutHeroVisual() {
         />
         <div className="bg-surface border-line absolute top-[10%] right-[2%] w-[76%] rotate-[5deg] overflow-hidden rounded-2xl border p-2 shadow-2xl shadow-black/40 sm:p-3">
           <img
-            src={`/game-art/tank-${locale}.svg`}
+            src={`/game-art/tank-${locale}.png`}
             alt=""
             aria-hidden="true"
             className="block w-full rounded-xl"
+            width="1800"
+            height="1280"
           />
         </div>
         <div className="bg-surface border-line absolute bottom-[11%] left-[1%] w-[62%] -rotate-[7deg] overflow-hidden rounded-2xl border p-2 shadow-2xl shadow-black/50 sm:p-3">
           <img
-            src={`/game-art/leave-this-place-${locale}.svg`}
+            src={`/game-art/leave-this-place-${locale}.png`}
             alt=""
             aria-hidden="true"
             className="block w-full rounded-xl"
+            width="1800"
+            height="1280"
           />
         </div>
         <div

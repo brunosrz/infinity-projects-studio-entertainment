@@ -16,6 +16,9 @@ describe('PageHero', () => {
     const hero = container.querySelector('section');
 
     expect(hero).toHaveClass('min-h-[540px]', 'py-12');
+    expect(
+      container.querySelector('[data-testid="hero-atmosphere"]'),
+    ).toBeTruthy();
     expect(container.querySelector('.mx-auto.w-full')).not.toHaveClass(
       'min-h-[min(72svh,760px)]',
     );

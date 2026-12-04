@@ -15,16 +15,16 @@ function GameHeroVisual({ game }: GameDetailPageProps) {
   const leave = game === 'leave';
   const locale = getLocale();
   const artwork = leave ? 'leave-this-place' : 'tank';
-  const image = `/game-art/${artwork}-${locale}.svg`;
+  const image = `/game-art/${artwork}-${locale}.png`;
 
   return (
     <PointerTilt className="relative mx-auto w-full max-w-[520px]">
       <img
         src={image}
         alt={leave ? m.game_leave_image_alt() : m.game_tank_image_alt()}
-        className="aspect-[1.40625] w-full drop-shadow-[0_24px_48px_rgba(0,0,0,.42)]"
-        width="900"
-        height="640"
+        className="aspect-[1.40625] w-full"
+        width="1800"
+        height="1280"
       />
     </PointerTilt>
   );

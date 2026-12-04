@@ -8,6 +8,9 @@ describe('ContactHero', () => {
     const { container } = render(<ContactHero />);
 
     expect(container.querySelector('section')).toHaveClass('min-h-[540px]');
+    expect(
+      container.querySelector('[data-testid="hero-atmosphere"]'),
+    ).toBeTruthy();
     expect(screen.queryByText(m.contact_card_label())).toBeNull();
     expect(
       screen.getByRole('link', { name: m.contact_open_whatsapp() }),

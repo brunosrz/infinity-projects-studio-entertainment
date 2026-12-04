@@ -60,8 +60,9 @@ export function PointerTilt({
         style={{
           rotateX,
           rotateY,
-          transformPerspective: 900,
+          transformPerspective: 1200,
           transformStyle: 'preserve-3d',
+          backfaceVisibility: 'hidden',
         }}
         data-tilt-active={tiltActive}
         onPointerMove={handlePointerMove}
