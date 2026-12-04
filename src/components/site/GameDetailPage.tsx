@@ -7,6 +7,7 @@ import { StudioBanner } from './StudioBanner';
 import { LeaveThisPlaceMedia } from './LeaveThisPlaceMedia';
 import { localizeHref } from '../../paraglide/runtime.js';
 import { sitePaths } from './site-config';
+import { PointerTilt } from './PointerTilt';
 
 type GameDetailPageProps = { game: 'leave' | 'tank' };
 
@@ -17,13 +18,15 @@ function GameHeroVisual({ game }: GameDetailPageProps) {
   const image = `/game-art/${artwork}-${locale}.svg`;
 
   return (
-    <img
-      src={image}
-      alt={leave ? m.game_leave_image_alt() : m.game_tank_image_alt()}
-      className="relative mx-auto aspect-[1.40625] w-full max-w-[520px] drop-shadow-[0_24px_48px_rgba(0,0,0,.42)]"
-      width="900"
-      height="640"
-    />
+    <PointerTilt className="relative mx-auto w-full max-w-[520px]">
+      <img
+        src={image}
+        alt={leave ? m.game_leave_image_alt() : m.game_tank_image_alt()}
+        className="aspect-[1.40625] w-full drop-shadow-[0_24px_48px_rgba(0,0,0,.42)]"
+        width="900"
+        height="640"
+      />
+    </PointerTilt>
   );
 }
 
