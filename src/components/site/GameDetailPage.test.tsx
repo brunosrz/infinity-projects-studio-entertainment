@@ -2,8 +2,11 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { m } from '../../paraglide/messages.js';
 import { GameDetailPage } from './GameDetailPage';
+import { sitePaths } from './site-config';
 
-afterEach(() => window.history.replaceState({}, '', '/'));
+afterEach(() => {
+  window.history.replaceState({}, '', '/');
+});
 
 describe('GameDetailPage', () => {
   it('shows Leave This Place information and the itch.io purchase link', () => {
@@ -13,6 +16,10 @@ describe('GameDetailPage', () => {
       screen.getByRole('heading', { name: /LEAVE THISPLACE\./ }),
     ).toBeTruthy();
     expect(screen.getByText(m.game_leave_about_question())).toBeTruthy();
+    expect(
+      screen.getByRole('list', { name: m.game_leave_gallery_title() }),
+    ).toBeTruthy();
+    expect(screen.getByTitle(m.game_leave_trailer_iframe_title())).toBeTruthy();
     const purchaseLinks = screen.getAllByRole('link', {
       name: m.game_leave_purchase_cta(),
     });
@@ -23,12 +30,36 @@ describe('GameDetailPage', () => {
         'https://infinity-projects-studio.itch.io/leave-this-place/purchase',
       ),
     );
+    expect(
+      screen.getByRole('heading', {
+        name: new RegExp(
+          `${m.home_studio_title_before()}.*${m.home_studio_title_after()}`,
+          's',
+        ),
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: m.home_studio_contact() }),
+    ).toHaveAttribute('href', sitePaths.contact);
+    expect(screen.queryByText(m.game_leave_bottom_label())).toBeNull();
   });
 
   it('marks Tank as cancelled without offering a purchase link', () => {
     render(<GameDetailPage game="tank" />);
 
-    expect(screen.getAllByText(m.game_tank_status_value())).toHaveLength(3);
+    expect(screen.getAllByText(m.game_tank_status_value())).toHaveLength(2);
+    expect(
+      screen.queryByRole('list', { name: m.game_leave_gallery_title() }),
+    ).toBeNull();
+    expect(screen.queryByTitle(m.game_leave_trailer_iframe_title())).toBeNull();
+    expect(
+      screen.getByRole('heading', {
+        name: new RegExp(
+          `${m.home_studio_title_before()}.*${m.home_studio_title_after()}`,
+          's',
+        ),
+      }),
+    ).toBeTruthy();
     expect(
       screen.queryByRole('link', { name: m.game_leave_purchase_cta() }),
     ).toBeNull();
@@ -41,8 +72,10 @@ describe('GameDetailPage', () => {
     window.history.replaceState({}, '', '/en/jogos/leave_this_place');
     render(<GameDetailPage game="leave" />);
 
-    expect(screen.getByText('ADVENTURE')).toBeTruthy();
-    expect(screen.getByText('Available through itch.io')).toBeTruthy();
+    expect(
+      screen.getByRole('list', { name: m.game_leave_gallery_title() }),
+    ).toBeTruthy();
+    expect(screen.getByTitle(m.game_leave_trailer_iframe_title())).toBeTruthy();
     expect(
       screen.getByRole('img', {
         name: 'Pixel art underground scene from Leave This Place',
@@ -54,7 +87,7 @@ describe('GameDetailPage', () => {
     window.history.replaceState({}, '', '/en/jogos/tank');
     render(<GameDetailPage game="tank" />);
 
-    expect(screen.getAllByText('CANCELLED PROJECT')).toHaveLength(3);
+    expect(screen.getAllByText(m.game_tank_status_value())).toHaveLength(2);
     expect(
       screen.getByRole('img', {
         name: "Tank title screen with the game's pixel art environment",

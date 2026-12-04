@@ -26,5 +26,21 @@ describe('SiteFooter', () => {
     expect(
       screen.getByRole('link', { name: m.social_whatsapp() }),
     ).toHaveAttribute('href', 'https://wa.me/5522988154291');
+    expect(
+      screen.getByRole('link', { name: m.social_youtube() }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/@Studio_Intertainment/videos',
+    );
+    expect(screen.getByRole('link', { name: m.social_itch() })).toHaveAttribute(
+      'href',
+      'https://infinity-projects-studio.itch.io/',
+    );
+    expect(
+      screen.getByRole('link', { name: m.social_threads() }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.threads.com/@infinityprojectsstudio',
+    );
   });
 });

@@ -4,6 +4,9 @@ import { getLocale } from '../../paraglide/runtime.js';
 import { PageHero } from './PageHero';
 import { SiteLayout } from './SiteLayout';
 import { StudioBanner } from './StudioBanner';
+import { LeaveThisPlaceMedia } from './LeaveThisPlaceMedia';
+import { localizeHref } from '../../paraglide/runtime.js';
+import { sitePaths } from './site-config';
 
 type GameDetailPageProps = { game: 'leave' | 'tank' };
 
@@ -123,24 +126,17 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           </div>
         </aside>
       </section>
+      {leave && <LeaveThisPlaceMedia />}
       <StudioBanner
-        label={leave ? m.game_leave_bottom_label() : m.game_tank_about_label()}
-        before={
-          leave ? m.game_leave_bottom_before() : m.game_tank_hero_before()
-        }
-        middle=""
-        after={leave ? m.game_leave_bottom_after() : m.game_tank_hero_after()}
-        copy={
-          leave ? m.game_leave_purchase_label() : m.game_tank_status_value()
-        }
-        link={
-          leave
-            ? {
-                href: 'https://infinity-projects-studio.itch.io/leave-this-place/purchase',
-                text: m.game_leave_bottom_cta(),
-              }
-            : undefined
-        }
+        label={m.home_studio_label()}
+        before={m.home_studio_title_before()}
+        middle={m.home_studio_title_middle()}
+        after={m.home_studio_title_after()}
+        copy={m.home_studio_copy()}
+        link={{
+          href: localizeHref(sitePaths.contact),
+          text: m.home_studio_contact(),
+        }}
       />
     </SiteLayout>
   );
