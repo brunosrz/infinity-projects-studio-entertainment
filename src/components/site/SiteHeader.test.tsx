@@ -47,6 +47,7 @@ describe('SiteHeader', () => {
 
     expect(contact).toHaveAttribute('aria-current', 'page');
     expect(contact).toHaveClass('text-blue');
+    expect(contact.style.color).toBe('var(--blue)');
   });
 
   it('switches language while preserving the current route', () => {
@@ -76,6 +77,11 @@ describe('SiteHeader', () => {
     expect(document.getElementById(navigationId!)).not.toHaveAttribute(
       'hidden',
     );
+    expect(
+      document.querySelector<HTMLAnchorElement>(
+        '#mobile-navigation a[aria-current="page"]',
+      )?.style.color,
+    ).toBe('var(--blue)');
     expect(
       screen.getByRole('button', { name: m.nav_close_menu() }),
     ).toHaveAttribute('aria-expanded', 'true');
