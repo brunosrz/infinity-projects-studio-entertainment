@@ -1,8 +1,9 @@
-import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { m } from '../../paraglide/messages.js';
 import { siteWhatsappUrl } from './site-config';
 import { ContactHeroVisual } from './ContactHeroVisual';
 import { HeroAtmosphere } from './HeroAtmosphere';
+import { BrandIcon } from './BrandIcon';
 
 export function ContactHero() {
   return (
@@ -33,7 +34,7 @@ export function ContactHero() {
               rel="noreferrer"
               className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] px-5 py-3 text-xs font-semibold transition"
             >
-              <MessageCircle size={16} aria-hidden="true" />
+              <BrandIcon name="whatsapp" size={16} />
               {m.contact_open_whatsapp()}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>

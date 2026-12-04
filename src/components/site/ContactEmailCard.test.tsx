@@ -32,7 +32,7 @@ describe('ContactEmailCard', () => {
 
   it('renders readable actions and copyable contact details', () => {
     const { container } = render(<ContactEmailCard />);
-    const primary = screen.getByRole('link', { name: m.contact_send_email() });
+    const primary = screen.getByRole('link', { name: m.contact_email_cta() });
     const whatsapp = screen.getByRole('link', { name: m.social_whatsapp() });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');

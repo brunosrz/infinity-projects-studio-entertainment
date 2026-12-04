@@ -1,9 +1,8 @@
-import { MessageCircle } from 'lucide-react';
 import { m } from '../../paraglide/messages.js';
 import { localizeHref } from '../../paraglide/runtime.js';
 import { siteInstagramUrl, siteWhatsappUrl } from './site-config';
 import { BrandWordmark } from './BrandWordmark';
-import { InstagramMark } from './InstagramMark';
+import { BrandIcon } from './BrandIcon';
 
 export function SiteFooter() {
   return (
@@ -20,7 +19,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="hover:text-blue inline-flex items-center gap-2 transition-colors"
           >
-            <InstagramMark />
+            <BrandIcon name="instagram" />
             {m.social_instagram()}
           </a>
           <a
@@ -29,7 +28,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="hover:text-blue inline-flex items-center gap-2 transition-colors"
           >
-            <MessageCircle size={15} aria-hidden="true" />
+            <BrandIcon name="whatsapp" />
             {m.social_whatsapp()}
           </a>
           <span>{m.footer_copyright()}</span>
