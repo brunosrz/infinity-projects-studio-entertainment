@@ -113,7 +113,8 @@ describe('home hero actions', () => {
       'bg-clip-text',
       'text-transparent',
     );
-    expect(document.body).toHaveTextContent('∞');
+    expect(document.body).toHaveTextContent('IP');
+    expect(document.body).toHaveTextContent(m.home_hero_art_caption());
     expect(document.body).not.toHaveTextContent(
       'DO CONCEITO À EXPERIÊNCIA JOGÁVEL',
     );

@@ -78,11 +78,18 @@ export function HomePage() {
             />
             <div className="border-blue/20 bg-surface/90 relative grid size-[48%] place-items-center border shadow-[0_20px_90px_rgba(0,0,0,.45)] backdrop-blur">
               <div className="border-line absolute inset-3 border" />
-              <span className="font-display text-blue text-[clamp(5rem,12vw,8rem)] leading-none font-bold tracking-[-.1em]">
-                ∞
+              <span
+                aria-hidden="true"
+                className="text-blue-strong/10 font-sans text-[clamp(7rem,20vw,11rem)] leading-[.8] font-black tracking-[-.12em]"
+              >
+                IP
               </span>
+              <span
+                aria-hidden="true"
+                className="from-blue/0 via-blue/40 to-blue/0 absolute bottom-[18%] h-px w-[42%] bg-gradient-to-r"
+              />
               <span className="text-subtle absolute bottom-6 font-mono text-[8px] tracking-[.3em]">
-                IP / STUDIO
+                {m.home_hero_art_caption()}
               </span>
             </div>
             <span className="to-blue/50 absolute top-[33%] left-[5%] h-px w-[22%] bg-gradient-to-r from-transparent" />
