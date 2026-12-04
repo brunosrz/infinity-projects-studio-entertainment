@@ -138,6 +138,14 @@ describe('home hero actions', () => {
     expect(secondary).toHaveClass('rounded-[.6rem]');
   });
 
+  it('links the closing studio banner to contact', () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByRole('link', { name: m.home_studio_contact() }),
+    ).toHaveAttribute('href', '/contact');
+  });
+
   it('keeps the campaign line in English and excludes added studio metrics', () => {
     render(<HomePage />);
 
@@ -240,6 +248,7 @@ describe('studio banner identity', () => {
       />,
     );
     expect(container.querySelector('section')).toHaveClass('py-12');
+    expect(container.querySelector('section')).toHaveClass('bg-[#111a27]');
   });
 
   it('renders a subtle infinity symbol behind the banner content', () => {

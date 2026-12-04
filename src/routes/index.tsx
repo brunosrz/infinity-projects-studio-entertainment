@@ -133,8 +133,8 @@ export function HomePage() {
         after={m.home_studio_title_after()}
         copy={m.home_studio_copy()}
         link={{
-          href: localizeHref('/about'),
-          text: m.home_studio_link(),
+          href: localizeHref('/contact'),
+          text: m.home_studio_contact(),
         }}
       />
     </SiteLayout>

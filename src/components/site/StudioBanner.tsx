@@ -16,7 +16,11 @@ export function StudioBanner({
   link?: { href: string; text: string };
 }) {
   return (
-    <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-12 sm:px-8 lg:px-12">
+    <section className="border-line relative isolate overflow-hidden border-y bg-[#111a27] px-5 py-12 sm:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_78%_35%,rgba(51,153,255,.12),transparent_58%)]"
+      />
       <div className="border-blue/10 absolute -top-40 -right-16 -z-10 grid size-[34rem] place-items-center rounded-full border shadow-[0_0_100px_rgba(51,153,255,.06)]">
         <InfinitySymbol
           aria-hidden="true"
