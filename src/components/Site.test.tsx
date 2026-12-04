@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { m } from '../paraglide/messages.js';
+import { AboutPage } from '../routes/about.js';
 import { HomePage } from '../routes/index';
 import {
   ContactHero,
@@ -266,6 +267,19 @@ describe('studio banner identity', () => {
     expect(infinity).toHaveClass('infinity-watermark', 'pointer-events-none');
     expect(infinity).toHaveClass('text-[#00c9ff]/[0.055]');
     expect(infinity?.parentElement).toHaveClass('grid', 'place-items-center');
+  });
+});
+
+describe('about page sections', () => {
+  it('stacks wide profile cards vertically and alternates the color panel', () => {
+    const { container } = render(<AboutPage />);
+    const cards = container.querySelectorAll('article');
+
+    expect(cards).toHaveLength(4);
+    expect(cards[0]?.parentElement?.tagName).toBe('SECTION');
+    expect(cards[1]?.parentElement?.tagName).toBe('SECTION');
+    expect(cards[0]?.children[0]).not.toHaveClass('lg:order-2');
+    expect(cards[1]?.children[0]).toHaveClass('lg:order-2');
   });
 });
 
