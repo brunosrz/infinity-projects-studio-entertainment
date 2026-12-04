@@ -4,25 +4,15 @@ import { m } from '../../paraglide/messages.js';
 import { ContactHeroVisual } from './ContactHeroVisual';
 
 describe('ContactHeroVisual', () => {
-  it('uses the studio panel, one floating icon, and a compact brand badge', () => {
+  it('shows a new conversation graphic with no mission or game symbols', () => {
     const { container } = render(<ContactHeroVisual />);
-    const tiles = screen.getAllByTestId('hero-symbol-tile');
 
     expect(
       screen.getByRole('img', { name: m.contact_hero_visual_aria() }),
-    ).toBeTruthy();
-    expect(tiles).toHaveLength(2);
-    expect(tiles[0]).toHaveClass('size-[62%]', 'rotate-[-3deg]');
-    expect(tiles[0]?.querySelector('svg')).toHaveAttribute(
-      'stroke-width',
-      '1.8',
-    );
-    expect(screen.getByTestId('hero-brand-badge')).toHaveTextContent(
-      'INFINITY PROJECTS',
-    );
-    expect(screen.getAllByTestId('hero-orbit')).toHaveLength(1);
-    expect(container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(
-      2,
-    );
+    ).toBeInTheDocument();
+    expect(screen.getAllByTestId('contact-message-bubble')).toHaveLength(2);
+    expect(screen.getByTestId('contact-typing-indicator')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeNull();
+    expect(container).not.toHaveTextContent(/missão|mission|gamepad/i);
   });
 });

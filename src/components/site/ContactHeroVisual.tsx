@@ -1,4 +1,3 @@
-import { Crosshair, Gamepad2 } from 'lucide-react';
 import { m } from '../../paraglide/messages.js';
 import { PointerTilt } from './PointerTilt';
 
@@ -8,66 +7,50 @@ export function ContactHeroVisual() {
       <div
         role="img"
         aria-label={m.contact_hero_visual_aria()}
-        className="relative flex size-full items-center justify-center"
+        className="relative size-full overflow-hidden"
       >
         <div
-          data-testid="hero-orbit"
           aria-hidden="true"
-          className="border-blue/15 absolute inset-[8%] rounded-full border"
+          className="absolute top-[14%] right-[11%] size-[74%] rounded-full bg-[radial-gradient(circle,rgba(67,111,177,.14),rgba(91,65,133,.08)_48%,transparent_74%)]"
         />
+
         <div
-          aria-hidden="true"
-          className="absolute inset-[21%] rounded-full bg-[radial-gradient(circle,rgba(51,153,255,.11),rgba(89,67,139,.07)_42%,transparent_72%)]"
-        />
-        <div className="bg-surface border-line relative z-10 w-[70%] -rotate-2 rounded-2xl border p-4 shadow-2xl shadow-black/30 sm:p-6">
-          <div className="border-line flex items-center justify-between border-b pb-3">
-            <div className="flex gap-1.5" aria-hidden="true">
-              <span className="size-2 rounded-full bg-[#ff667f]" />
-              <span className="size-2 rounded-full bg-[#ffd45e]" />
-              <span className="size-2 rounded-full bg-[#50d6ad]" />
+          data-testid="contact-message-bubble"
+          className="border-line bg-surface absolute top-[16%] left-[9%] w-[72%] -rotate-3 rounded-[1.6rem] rounded-bl-[.35rem] border p-5 shadow-2xl shadow-black/25 sm:p-6"
+        >
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="size-8 rounded-full bg-[linear-gradient(145deg,#7562aa,#3985ce)] ring-4 ring-[#7562aa]/10"
+            />
+            <div className="flex-1 space-y-2">
+              <span className="block h-2 w-[42%] rounded-full bg-white/45" />
+              <span className="block h-1.5 w-[28%] rounded-full bg-white/15" />
             </div>
-            <span className="font-mono text-[7px] tracking-[.22em] text-white/50 sm:text-[8px]">
-              {m.contact_hero_visual_label()}
-            </span>
           </div>
-          <div className="relative grid aspect-square place-items-center">
-            <div
-              data-testid="hero-symbol-tile"
-              className="border-blue/20 grid size-[62%] rotate-[-3deg] place-items-center rounded-[1.5rem] border bg-[linear-gradient(145deg,rgba(51,153,255,.16),rgba(18,23,32,.96))] shadow-[0_12px_32px_rgba(0,0,0,.24)]"
-            >
-              <Gamepad2
-                aria-hidden="true"
-                className="h-[70%] w-[70%] text-[#83c2ff]"
-                strokeWidth={1.8}
-              />
-            </div>
-            <span className="absolute bottom-[7%] font-mono text-[7px] tracking-[.26em] text-white/55 sm:text-[8px]">
-              {m.contact_hero_visual_title()}
-            </span>
+          <div className="mt-5 space-y-2.5 rounded-2xl rounded-tl-sm border border-white/[0.06] bg-black/15 p-4">
+            <span className="block h-2 w-[88%] rounded-full bg-white/20" />
+            <span className="block h-2 w-[70%] rounded-full bg-white/15" />
           </div>
         </div>
+
         <div
-          data-testid="hero-symbol-tile"
-          className="border-blue/20 bg-surface-raised absolute top-[13%] right-[3%] flex size-14 rotate-6 items-center justify-center rounded-2xl border shadow-xl sm:size-16"
+          data-testid="contact-message-bubble"
+          className="border-blue/20 absolute right-[8%] bottom-[15%] w-[57%] rotate-2 rounded-[1.5rem] rounded-br-[.35rem] border bg-[linear-gradient(145deg,rgba(38,91,148,.72),rgba(31,54,89,.88))] p-4 shadow-xl shadow-black/20 sm:p-5"
         >
-          <Crosshair
-            aria-hidden="true"
-            className="size-7 text-[#83c2ff] sm:size-8"
-            strokeWidth={1.8}
-          />
+          <span className="mb-3 block h-1.5 w-[34%] rounded-full bg-[#9c82e8]/55" />
+          <span className="mb-2 block h-2 w-[82%] rounded-full bg-[#d8e7ff]/70" />
+          <span className="block h-2 w-[58%] rounded-full bg-[#d8e7ff]/40" />
         </div>
+
         <div
-          data-testid="hero-brand-badge"
-          className="border-line bg-surface-raised absolute bottom-[11%] left-[3%] flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-lg"
+          data-testid="contact-typing-indicator"
+          aria-hidden="true"
+          className="border-line bg-surface-raised absolute bottom-[14%] left-[9%] flex items-center gap-1.5 rounded-full border px-3.5 py-3 shadow-lg shadow-black/20"
         >
-          <span className="flex -space-x-1.5" aria-hidden="true">
-            <span className="size-4 rounded-full border border-[#17171b] bg-[#8871cf]" />
-            <span className="size-4 rounded-full border border-[#17171b] bg-[#3985ce]" />
-            <span className="size-4 rounded-full border border-[#17171b] bg-[#45b6d0]" />
-          </span>
-          <span className="font-mono text-[7px] tracking-[.16em] text-white/55">
-            INFINITY PROJECTS
-          </span>
+          <span className="size-1.5 rounded-full bg-[#9c82e8]/80" />
+          <span className="size-1.5 rounded-full bg-[#6699e6]/80" />
+          <span className="size-1.5 rounded-full bg-[#59b9d0]/80" />
         </div>
       </div>
     </PointerTilt>
