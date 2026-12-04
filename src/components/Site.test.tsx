@@ -258,14 +258,20 @@ describe('contact actions', () => {
     render(<ContactEmailCard />);
 
     const primary = screen.getByRole('link', { name: m.contact_send_email() });
-    const secondary = screen.getByRole('link', {
-      name: m.contact_open_gmail(),
-    });
+    const whatsapp = screen.getByRole('link', { name: m.social_whatsapp() });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
     expect(primary).toHaveAttribute('href', expect.stringContaining('mailto:'));
-    expect(secondary).toHaveClass('rounded-[.6rem]');
-    expect(secondary).toHaveAttribute('target', '_blank');
+    expect(whatsapp).toHaveClass('rounded-[.6rem]');
+    expect(whatsapp).toHaveAttribute('href', 'https://wa.me/5522988154291');
+    expect(screen.queryByRole('link', { name: /gmail/i })).toBeNull();
+    expect(screen.getByText(m.contact_whatsapp_value())).toBeInTheDocument();
+    expect(screen.getByText(m.contact_instagram_value())).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', {
+        name: m.contact_copy_label({ label: m.social_whatsapp() }),
+      }),
+    ).toBeInTheDocument();
   });
 
   it('exposes an accessible name for the email address link', () => {

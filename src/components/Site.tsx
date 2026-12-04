@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
+  Copy,
   Infinity as InfinitySymbol,
   Mail,
   Menu,
-  MoveUpRight,
   MessageCircle,
   X,
 } from 'lucide-react';
@@ -487,27 +488,27 @@ export function ContactEmailCard() {
       <p className="text-muted mt-3 text-sm leading-7">
         {m.contact_card_description()}
       </p>
-      <a
-        href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
-        className="border-line mt-7 flex flex-wrap items-center justify-between gap-3 border-y py-4 text-sm"
-      >
-        <span className="break-all">{m.contact_email()}</span>
-        <MoveUpRight size={16} className="text-blue shrink-0" />
-      </a>
+      <div className="border-line mt-7 divide-y border-y">
+        <ContactValueRow
+          label={m.contact_email_label()}
+          value={m.contact_email()}
+          href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
+        />
+        <ContactValueRow
+          label={m.social_whatsapp()}
+          value={m.contact_whatsapp_value()}
+        />
+        <ContactValueRow
+          label={m.social_instagram()}
+          value={m.contact_instagram_value()}
+        />
+      </div>
       <div className="mt-5 flex flex-wrap gap-3">
         <a
           href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
           className="bg-blue hover:bg-blue-hover text-page rounded-[.6rem] px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
         >
           {m.contact_send_email()}
-        </a>
-        <a
-          href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(m.contact_email())}`}
-          target="_blank"
-          rel="noreferrer"
-          className="border-line text-muted hover:border-blue hover:text-blue rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
-        >
-          {m.contact_open_gmail()}
         </a>
         <a
           href={instagramUrl}
@@ -530,6 +531,66 @@ export function ContactEmailCard() {
       </div>
       <p className="text-subtle mt-5 text-xs">{m.contact_note()}</p>
     </div>
+  );
+}
+
+function ContactValueRow({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+}) {
+  return (
+    <div className="flex min-h-[58px] items-center justify-between gap-3 py-2.5">
+      <div className="min-w-0">
+        <p className="text-subtle font-mono text-[9px] tracking-[.16em]">
+          {label}
+        </p>
+        {href ? (
+          <a
+            href={href}
+            className="text-ink hover:text-blue mt-1 block text-sm break-all"
+          >
+            {value}
+          </a>
+        ) : (
+          <p className="text-ink mt-1 text-sm break-all">{value}</p>
+        )}
+      </div>
+      <CopyContactButton label={label} value={value} />
+    </div>
+  );
+}
+
+function CopyContactButton({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyValue() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => void copyValue()}
+      aria-label={copied ? m.contact_copied() : m.contact_copy_label({ label })}
+      className="border-line text-muted hover:border-blue hover:text-blue grid size-9 shrink-0 place-items-center rounded-[.55rem] border transition-colors"
+    >
+      {copied ? (
+        <Check size={15} aria-hidden="true" />
+      ) : (
+        <Copy size={15} aria-hidden="true" />
+      )}
+    </button>
   );
 }
 
