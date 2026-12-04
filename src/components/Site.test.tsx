@@ -288,6 +288,13 @@ describe('about page sections', () => {
     );
     expect(cards[0]?.children[0]).not.toHaveClass('lg:order-2');
     expect(cards[1]?.children[0]).toHaveClass('lg:order-2');
+    expect(cards[0]?.children[0]).toHaveClass('from-[#174a8b]', 'to-[#3985ce]');
+    expect(
+      cards[0]?.children[0]?.querySelector('[aria-hidden="true"]'),
+    ).toHaveClass('border-[#a6d1ff]/35');
+    expect(
+      cards[0]?.children[1]?.firstElementChild?.firstElementChild,
+    ).toHaveClass('text-white', 'sm:text-xl');
   });
 });
 
