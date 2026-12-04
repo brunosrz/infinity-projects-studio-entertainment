@@ -288,6 +288,9 @@ describe('about page sections', () => {
     );
     expect(cards[0]?.children[0]).not.toHaveClass('lg:order-2');
     expect(cards[1]?.children[0]).toHaveClass('lg:order-2');
+    expect(cards[0]).not.toHaveClass('lg:min-h-[28rem]');
+    expect(cards[0]?.children[0]).toHaveClass('p-7', 'sm:p-10');
+    expect(cards[0]?.children[1]).toHaveClass('p-7', 'sm:p-10');
     expect(cards[0]?.children[0]).toHaveClass('from-[#174a8b]', 'to-[#3985ce]');
     expect(
       cards[0]?.children[0]?.querySelector('[aria-hidden="true"]'),

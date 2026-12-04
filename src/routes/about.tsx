@@ -61,10 +61,10 @@ export function AboutPage() {
             return (
               <section key={number} className="px-5 py-8 sm:px-8 sm:py-10">
                 <article
-                  className={`mx-auto grid max-w-[1160px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#1a1a1e] shadow-2xl shadow-black/20 lg:min-h-[28rem] ${columns}`}
+                  className={`mx-auto grid max-w-[1160px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#1a1a1e] shadow-2xl shadow-black/20 ${columns}`}
                 >
                   <div
-                    className={`relative flex min-h-72 flex-col justify-between overflow-hidden p-7 text-white sm:p-10 ${color} ${reverse ? 'lg:order-2' : ''}`}
+                    className={`relative flex flex-col justify-between overflow-hidden p-7 text-white sm:p-10 ${color} ${reverse ? 'lg:order-2' : ''}`}
                   >
                     <div
                       aria-hidden="true"
@@ -82,7 +82,7 @@ export function AboutPage() {
                     </h2>
                   </div>
                   <div
-                    className={`flex flex-col justify-center gap-5 p-7 sm:p-10 lg:p-12 ${reverse ? 'lg:order-1' : ''}`}
+                    className={`flex flex-col gap-5 p-7 sm:p-10 ${reverse ? 'lg:order-1' : ''}`}
                   >
                     <div className="flex flex-col gap-5">
                       {paragraphs[0] && (
