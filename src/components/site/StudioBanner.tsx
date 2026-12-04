@@ -26,7 +26,10 @@ export function StudioBanner({
         <div className="absolute top-1/2 right-[7%] size-[min(74vw,46rem)] -translate-y-1/2 rounded-full border border-[#7162ac]/10" />
         <div className="border-blue/10 absolute top-1/2 right-[14%] size-[min(58vw,36rem)] -translate-y-1/2 rounded-full border" />
         <div className="absolute top-1/2 right-[21%] size-[min(42vw,26rem)] -translate-y-1/2 rounded-full border border-[#45b6d0]/10" />
-        <span className="absolute top-[20%] left-[15%] size-1 rounded-full bg-[#9c82e8]/80 shadow-[0_0_10px_2px_rgba(156,130,232,.42)]" />
+        <span
+          data-testid="studio-banner-violet-point"
+          className="absolute top-[12%] right-[9%] size-1 rounded-full bg-[#9c82e8]/80 shadow-[0_0_10px_2px_rgba(156,130,232,.42)]"
+        />
         <span className="absolute top-[72%] left-[38%] size-0.5 rounded-full bg-[#6b9dff]/80 shadow-[0_0_9px_2px_rgba(107,157,255,.4)]" />
         <span className="absolute top-[27%] right-[25%] size-1 rounded-full bg-[#72c4ff]/80 shadow-[0_0_10px_2px_rgba(114,196,255,.42)]" />
         <span className="absolute right-[11%] bottom-[23%] size-0.5 rounded-full bg-[#59c5cf]/85 shadow-[0_0_9px_2px_rgba(89,197,207,.4)]" />

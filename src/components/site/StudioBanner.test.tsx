@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { StudioBanner } from './StudioBanner';
 
@@ -39,6 +39,10 @@ describe('StudioBanner', () => {
     );
     expect(atmosphere?.firstElementChild).toHaveClass(
       'bg-[radial-gradient(ellipse_at_14%_84%,rgba(111,76,164,.09),transparent_44%),radial-gradient(ellipse_at_77%_35%,rgba(51,153,255,.105),transparent_52%),radial-gradient(ellipse_at_96%_92%,rgba(0,201,255,.055),transparent_44%)]',
+    );
+    expect(screen.getByTestId('studio-banner-violet-point')).toHaveClass(
+      'top-[12%]',
+      'right-[9%]',
     );
   });
 
