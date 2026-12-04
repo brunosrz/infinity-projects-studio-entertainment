@@ -376,7 +376,7 @@ export function ContactEmailCard() {
       <div className="mt-5 flex flex-wrap gap-3">
         <a
           href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
-          className="bg-blue text-page hover:bg-blue-strong px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+          className="bg-action-blue hover:bg-action-blue-strong rounded-[10px] px-5 py-3 text-[10px] font-bold tracking-[.12em] text-white transition"
         >
           {m.contact_send_email()}
         </a>
@@ -384,7 +384,7 @@ export function ContactEmailCard() {
           href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(m.contact_email())}`}
           target="_blank"
           rel="noreferrer"
-          className="border-line text-muted hover:border-blue hover:text-blue border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+          className="border-line text-muted hover:border-blue hover:text-blue rounded-[10px] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
         >
           {m.contact_open_gmail()}
         </a>

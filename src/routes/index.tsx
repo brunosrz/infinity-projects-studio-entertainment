@@ -41,14 +41,14 @@ function HomePage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href={localizeHref('/games')}
-                className="bg-blue text-page hover:bg-blue-strong inline-flex items-center gap-4 px-6 py-4 text-[10px] font-bold tracking-[.16em] transition"
+                className="bg-action-blue hover:bg-action-blue-strong inline-flex items-center gap-4 rounded-[10px] px-6 py-4 text-[10px] font-bold tracking-[.16em] text-white transition"
               >
                 {m.home_hero_primary()}
                 <ArrowUpRight size={15} />
               </a>
               <a
                 href={localizeHref('/sobre')}
-                className="border-line text-ink hover:border-blue hover:text-blue inline-flex items-center gap-4 border px-6 py-4 text-[10px] font-bold tracking-[.16em] transition"
+                className="border-line text-ink hover:border-blue hover:text-blue inline-flex items-center gap-4 rounded-[10px] border px-6 py-4 text-[10px] font-bold tracking-[.16em] transition"
               >
                 {m.home_hero_about()}
               </a>
