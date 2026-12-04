@@ -100,7 +100,7 @@ export function SiteHeader({ active }: { active: PageKey }) {
           <a
             href={localizeHref(paths.contact)}
             aria-current={active === 'contact' ? 'page' : undefined}
-            className="bg-blue hover:bg-blue-hover text-page hidden min-h-[46px] items-center gap-1 rounded-[.6rem] px-4 py-3 text-xs font-semibold transition md:inline-flex"
+            className="bg-blue hover:bg-blue-hover text-page hidden h-[38px] items-center gap-1 rounded-[.6rem] px-3 text-xs font-semibold transition md:inline-flex"
           >
             {m.nav_contact()}
             <ArrowUpRight size={15} aria-hidden="true" />

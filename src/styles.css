@@ -123,19 +123,6 @@ a:focus-visible {
   font-size: 0.8rem;
 }
 
-.hero-brand-mark {
-  position: relative;
-  z-index: 1;
-  width: clamp(7rem, 19vw, 11rem);
-  height: clamp(7rem, 19vw, 11rem);
-  border-radius: 30%;
-  box-shadow:
-    0 0 0 18px rgba(51, 153, 255, 0.035),
-    0 18px 60px rgba(0, 0, 0, 0.45);
-  font-size: clamp(3rem, 8vw, 5rem);
-  letter-spacing: -0.08em;
-}
-
 .locale-toggle {
   display: inline-flex;
   height: 38px;

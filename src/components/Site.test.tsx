@@ -18,6 +18,7 @@ describe('site header', () => {
     expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveClass(
       'bg-blue',
       'text-page',
+      'h-[38px]',
     );
   });
 
@@ -94,23 +95,26 @@ describe('home hero actions', () => {
       name: m.home_hero_primary(),
     });
     const secondary = screen.getByRole('link', {
-      name: m.home_hero_secondary(),
+      name: m.home_hero_about(),
     });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
     expect(secondary).toHaveClass('rounded-[.6rem]');
   });
 
-  it('presents the studio terminal and localized project overview', () => {
+  it('keeps the campaign line in English and excludes added studio metrics', () => {
     render(<HomePage />);
 
-    expect(
-      screen.getByText(m.home_hero_terminal_command()),
-    ).toBeInTheDocument();
-    expect(document.body).toHaveTextContent(m.home_hero_terminal_line1());
-    expect(
-      screen.getByRole('region', { name: m.home_proof_aria() }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      'IMAGINE.CREATE.EXPERIENCE.',
+    );
+    expect(document.body).toHaveTextContent('∞');
+    expect(document.body).not.toHaveTextContent(
+      'DO CONCEITO À EXPERIÊNCIA JOGÁVEL',
+    );
+    expect(document.body).not.toHaveTextContent('JOGOS NO PORTFÓLIO');
+    expect(document.body).not.toHaveTextContent('MUNDOS PARA EXPLORAR');
+    expect(document.body).not.toHaveTextContent('IPESTÚDIO INDEPENDENTE');
   });
 });
 
