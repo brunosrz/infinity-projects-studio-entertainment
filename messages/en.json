@@ -46,6 +46,7 @@
   "contact_meta_title": "Contact | Infinity Projects Studio Entertainment",
   "contact_note": "This will open your email app or Gmail so you can write your message.",
   "contact_open_gmail": "OPEN IN GMAIL",
+  "contact_open_whatsapp": "MESSAGE US ON WHATSAPP",
   "contact_send_email": "SEND AN EMAIL",
   "footer_contact": "CONTACT",
   "footer_copyright": "© 2026 INFINITY PROJECT. All rights reserved.",
@@ -64,7 +65,7 @@
   "home_hero_art_caption": "EST. INFINITY PROJECTS",
   "home_hero_copy": "We turn ideas into worlds, experiences, and stories worth exploring.",
   "home_hero_label": "INDEPENDENT GAME DEVELOPMENT STUDIO",
-  "home_hero_primary": "EXPLORE GAMES",
+  "home_hero_primary": "EXPLORE PROJECTS",
   "home_hero_title_create": "CREATE.",
   "home_hero_title_experience": "EXPERIENCE.",
   "home_hero_title_imagine": "IMAGINE.",
@@ -92,5 +93,5 @@
   "skip_link": "Skip to main content",
   "social_image_alt": "Infinity Projects Studio Entertainment — games and interactive experiences.",
   "social_instagram": "Instagram",
-  "social_whatsapp": "WhatsApp · +55 22 98815-4291"
+  "social_whatsapp": "WhatsApp"
 }

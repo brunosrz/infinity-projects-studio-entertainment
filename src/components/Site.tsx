@@ -18,6 +18,8 @@ const paths = {
   about: '/about',
   contact: '/contact',
 };
+const instagramUrl = 'https://www.instagram.com/infinityprojectsstudio/';
+const whatsappUrl = 'https://wa.me/5522988154291';
 
 type PageKey = keyof typeof paths;
 
@@ -197,7 +199,7 @@ export function SiteFooter() {
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>
         <div className="text-subtle flex flex-wrap items-center gap-4 text-xs">
           <a
-            href="https://www.instagram.com/infinityprojectsstudio/"
+            href={instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="hover:text-blue inline-flex items-center gap-2 transition-colors"
@@ -206,7 +208,7 @@ export function SiteFooter() {
             {m.social_instagram()}
           </a>
           <a
-            href="https://wa.me/5522988154291"
+            href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
             className="hover:text-blue inline-flex items-center gap-2 transition-colors"
@@ -255,7 +257,7 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="border-line relative isolate overflow-hidden border-b px-5 py-12 sm:px-8">
+    <section className="border-line relative isolate flex min-h-[540px] items-center overflow-hidden border-b px-5 py-12 sm:px-8">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(250,250,250,.15)_1px,transparent_1px)] bg-[size:22px_22px] opacity-[.12]" />
       <div className="border-blue/10 after:border-blue/10 absolute -top-24 -right-20 -z-10 size-[32rem] rounded-full border after:absolute after:inset-10 after:rounded-full after:border" />
       <div className="mx-auto grid max-w-[1160px] gap-8 md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-12">
@@ -271,6 +273,87 @@ export function PageHero({
           <p className="text-muted max-w-2xl text-sm leading-7 sm:text-base">
             {copy}
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ContactHero() {
+  return (
+    <section className="border-line relative isolate flex min-h-[540px] items-center overflow-hidden border-b px-5 py-12 sm:px-8">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_50%,rgba(51,153,255,.13),transparent_43%),radial-gradient(rgba(250,250,250,.15)_1px,transparent_1px)] bg-[size:auto,22px_22px] opacity-70" />
+      <div className="border-blue/15 after:border-blue/10 pointer-events-none absolute top-1/2 -right-48 -z-10 size-[min(76vw,720px)] -translate-y-1/2 rounded-full border after:absolute after:inset-[12%] after:rounded-full after:border" />
+      <div className="mx-auto grid w-full max-w-[1160px] items-center gap-12 py-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
+        <div className="relative z-10 max-w-2xl">
+          <p className="text-blue flex items-center gap-2.5 font-mono text-[10px] tracking-[.28em]">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-[#3399ff] shadow-[0_0_14px_rgba(51,153,255,.8)]"
+            />
+            {m.contact_hero_label()}
+          </p>
+          <h1 className="font-display mt-7 text-[clamp(4rem,8vw,7.5rem)] leading-[.88] font-bold tracking-[-.035em]">
+            {m.contact_hero_title_before()}
+            <br />
+            <span className="text-blue">{m.contact_hero_title_after()}</span>
+          </h1>
+          <p className="text-muted mt-7 max-w-xl text-sm leading-7 sm:text-base">
+            {m.contact_hero_copy()}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] px-5 py-3 text-xs font-semibold transition"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              {m.contact_open_whatsapp()}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
+              className="border-line text-ink hover:border-blue inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] border px-5 py-3 text-xs font-medium transition"
+            >
+              <Mail size={16} aria-hidden="true" />
+              {m.contact_send_email()}
+            </a>
+          </div>
+        </div>
+        <div className="border-line bg-surface/90 relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[1.1rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,.28)] sm:p-8">
+          <div className="border-blue/15 absolute -top-16 -right-16 size-48 rounded-full border" />
+          <p className="text-subtle font-mono text-[9px] tracking-[.28em]">
+            {m.contact_card_label()}
+          </p>
+          <h2 className="font-display mt-4 text-3xl font-bold">
+            {m.contact_card_title()}
+          </h2>
+          <p className="text-muted mt-3 text-sm leading-7">
+            {m.contact_card_description()}
+          </p>
+          <div className="border-line mt-6 grid gap-3 border-t pt-5">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-muted hover:text-blue inline-flex min-h-11 items-center gap-3 text-sm transition-colors"
+            >
+              <InstagramMark size={17} />
+              {m.social_instagram()}
+              <ArrowUpRight className="ml-auto" size={15} aria-hidden="true" />
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-muted hover:text-blue inline-flex min-h-11 items-center gap-3 text-sm transition-colors"
+            >
+              <MessageCircle size={17} aria-hidden="true" />
+              {m.social_whatsapp()}
+              <ArrowUpRight className="ml-auto" size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -427,7 +510,7 @@ export function ContactEmailCard() {
           {m.contact_open_gmail()}
         </a>
         <a
-          href="https://www.instagram.com/infinityprojectsstudio/"
+          href={instagramUrl}
           target="_blank"
           rel="noreferrer"
           className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
@@ -436,7 +519,7 @@ export function ContactEmailCard() {
           {m.social_instagram()}
         </a>
         <a
-          href="https://wa.me/5522988154291"
+          href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
           className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"

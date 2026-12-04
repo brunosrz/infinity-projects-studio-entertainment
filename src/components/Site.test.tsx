@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { m } from '../paraglide/messages.js';
 import { HomePage } from '../routes/index';
 import {
+  ContactHero,
   ContactEmailCard,
   PageHero,
   SiteFooter,
@@ -189,6 +190,19 @@ describe('studio social links', () => {
     );
     expect(
       screen.getByRole('link', { name: m.social_whatsapp() }),
+    ).toHaveAttribute('href', 'https://wa.me/5522988154291');
+  });
+
+  it('gives the contact hero a WhatsApp action and keeps every page hero at least 540px tall', () => {
+    const { container, rerender } = render(
+      <PageHero label="STUDIO" before="Build" after="worlds" copy="Intro" />,
+    );
+    expect(container.querySelector('section')).toHaveClass('min-h-[540px]');
+
+    rerender(<ContactHero />);
+    expect(container.querySelector('section')).toHaveClass('min-h-[540px]');
+    expect(
+      screen.getByRole('link', { name: m.contact_open_whatsapp() }),
     ).toHaveAttribute('href', 'https://wa.me/5522988154291');
   });
 });

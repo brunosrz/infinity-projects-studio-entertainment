@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { ArrowUpRight, Lightbulb, MessageCircle, Sparkles } from 'lucide-react';
 import { m } from '../paraglide/messages.js';
 import {
+  ContactHero,
   ContactEmailCard,
-  PageHero,
   SectionLabel,
   SiteLayout,
   StudioBanner,
@@ -43,12 +43,7 @@ function ContactPage() {
   ];
   return (
     <SiteLayout active="contact">
-      <PageHero
-        label={m.contact_hero_label()}
-        before={m.contact_hero_title_before()}
-        after={m.contact_hero_title_after()}
-        copy={m.contact_hero_copy()}
-      />
+      <ContactHero />
       <section className="mx-auto grid max-w-[1160px] gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
         <div>
           <SectionLabel>{m.contact_hero_label()}</SectionLabel>
