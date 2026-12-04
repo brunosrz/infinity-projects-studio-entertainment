@@ -39,7 +39,7 @@ export function AboutPage() {
       title: m.about_commitment_title(),
       paragraphs: [m.about_commitment()],
       quote: m.about_quote(),
-      color: 'bg-gradient-to-br from-[#145c91] to-[#278fbd]',
+      color: 'bg-gradient-to-br from-[#145c91] to-[#2798ad]',
     },
   ];
 

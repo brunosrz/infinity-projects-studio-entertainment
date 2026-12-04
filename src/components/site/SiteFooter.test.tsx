@@ -27,20 +27,13 @@ describe('SiteFooter', () => {
       screen.getByRole('link', { name: m.social_whatsapp() }),
     ).toHaveAttribute('href', 'https://wa.me/5522988154291');
     expect(
-      screen.getByRole('link', { name: m.social_youtube() }),
-    ).toHaveAttribute(
-      'href',
-      'https://www.youtube.com/@Studio_Intertainment/videos',
-    );
-    expect(screen.getByRole('link', { name: m.social_itch() })).toHaveAttribute(
-      'href',
-      'https://infinity-projects-studio.itch.io/',
-    );
+      screen.queryByRole('link', { name: m.social_youtube() }),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: m.social_threads() }),
-    ).toHaveAttribute(
-      'href',
-      'https://www.threads.com/@infinityprojectsstudio',
-    );
+      screen.queryByRole('link', { name: m.social_itch() }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: m.social_threads() }),
+    ).not.toBeInTheDocument();
   });
 });

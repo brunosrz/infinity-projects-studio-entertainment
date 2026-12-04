@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { m } from '../../paraglide/messages.js';
+import { siteItchUrl, siteYoutubeUrl } from './site-config';
 import { ContactEmailCard } from './ContactEmailCard';
 
 describe('ContactEmailCard', () => {
@@ -17,6 +18,16 @@ describe('ContactEmailCard', () => {
     expect(
       screen.getByRole('link', { name: m.social_whatsapp() }),
     ).toHaveAttribute('href', 'https://wa.me/5522988154291');
+    expect(
+      screen.getByRole('link', { name: m.social_youtube() }),
+    ).toHaveAttribute('href', siteYoutubeUrl);
+    expect(screen.getByRole('link', { name: m.social_itch() })).toHaveAttribute(
+      'href',
+      siteItchUrl,
+    );
+    expect(
+      screen.queryByRole('link', { name: m.social_threads() }),
+    ).not.toBeInTheDocument();
   });
 
   it('renders readable actions and copyable contact details', () => {
