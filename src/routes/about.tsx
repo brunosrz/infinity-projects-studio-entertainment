@@ -11,14 +11,14 @@ export const Route = createFileRoute('/about')({
 
 function AboutPage() {
   return (
-    <SiteLayout active="about" compactFooter>
+    <SiteLayout active="about">
       <PageHero
         label="INFINITY PROJECTS / STUDIO"
         before={m.about_title_before()}
         after={m.about_title_after()}
         copy={m.about_intro()}
       />
-      <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
+      <div className="mx-auto max-w-[1160px] px-5 py-10 sm:px-8 lg:py-16">
         <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
           <div>
             <SectionLabel>01 / INFINITY PROJECTS</SectionLabel>
@@ -33,7 +33,7 @@ function AboutPage() {
         </section>
         <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
           <div>
-            <SectionLabel>02 / THE CRAFT</SectionLabel>
+            <SectionLabel>{m.about_section_craft()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
               {m.about_what_title()}
             </h2>
@@ -45,7 +45,7 @@ function AboutPage() {
         </section>
         <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
           <div>
-            <SectionLabel>03 / THE FUTURE</SectionLabel>
+            <SectionLabel>{m.about_section_future()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
               {m.about_vision_title()}
             </h2>
@@ -57,7 +57,7 @@ function AboutPage() {
         </section>
         <section className="grid gap-10 py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16 md:py-20">
           <div>
-            <SectionLabel>04 / OUR PROMISE</SectionLabel>
+            <SectionLabel>{m.about_section_promise()}</SectionLabel>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
               {m.about_commitment_title()}
             </h2>

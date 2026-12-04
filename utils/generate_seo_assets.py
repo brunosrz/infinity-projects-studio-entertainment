@@ -7,12 +7,22 @@ from html import escape
 from pathlib import Path
 import struct
 import subprocess
+from typing import TypedDict
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 
-COPY = {
+
+class SocialCopy(TypedDict):
+    locale: str
+    title_lines: tuple[str, str]
+    subtitle: str
+    eyebrow: str
+    footer: str
+
+
+COPY: dict[str, SocialCopy] = {
     "pt": {
         "locale": "PT-BR",
         "title_lines": ("IMAGINE. CRIE.", "VIVA."),
@@ -30,7 +40,7 @@ COPY = {
 }
 
 
-def social_card(locale: str, copy: dict[str, str]) -> str:
+def social_card(locale: str, copy: SocialCopy) -> str:
     title_line_one, title_line_two = (escape(line) for line in copy["title_lines"])
     title = f"{title_line_one} {title_line_two}"
     subtitle = escape(copy["subtitle"])
@@ -43,46 +53,39 @@ def social_card(locale: str, copy: dict[str, str]) -> str:
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#111113"/><stop offset="1" stop-color="#18181b"/>
     </linearGradient>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#70baff"/><stop offset=".55" stop-color="#00c9ff"/><stop offset="1" stop-color="#00bce8"/>
+    <linearGradient id="brandBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#70bdff"/><stop offset="1" stop-color="#3399ff"/>
     </linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#0087c8" stop-opacity=".3"/><stop offset="1" stop-color="#0087c8" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#a1a1aa" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#3399ff" stop-opacity=".16"/><stop offset="1" stop-color="#3399ff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#fafafa" fill-opacity=".12"/></pattern>
   </defs>
   <rect width="1200" height="630" fill="url(#background)"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
   <circle cx="920" cy="315" r="365" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="574" rx="28" fill="none" stroke="#29292e" stroke-width="2"/>
-  <circle cx="940" cy="315" r="205" fill="#111113" fill-opacity=".42" stroke="#00c9ff" stroke-opacity=".28" stroke-width="2"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#29292e" stroke-width="2"/>
+  <circle cx="940" cy="315" r="205" fill="#111113" fill-opacity=".32" stroke="#3399ff" stroke-opacity=".28" stroke-width="2"/>
   <circle cx="940" cy="315" r="172" fill="none" stroke="#a1a1aa" stroke-opacity=".15" stroke-width="2" stroke-dasharray="3 12"/>
-  <rect x="780" y="155" width="320" height="320" rx="52" fill="#18181b" stroke="#29292e" stroke-width="2"/>
-  <rect x="798" y="173" width="284" height="284" rx="38" fill="none" stroke="#00c9ff" stroke-opacity=".3" stroke-width="2"/>
-  <text x="940" y="364" text-anchor="middle" fill="url(#cyan)" font-family="'Barlow Condensed',Inter,Arial,sans-serif" font-size="190" font-weight="800" letter-spacing="-12">IP</text>
-  <circle cx="940" cy="83" r="6" fill="#00c9ff"/><circle cx="1152" cy="315" r="5" fill="#70baff"/><circle cx="728" cy="315" r="5" fill="#00bce8"/>
-  <path d="M940 83v27m212 205h-27M728 315h27" stroke="#00c9ff" stroke-opacity=".38" stroke-dasharray="4 7"/>
-  <text x="82" y="125" fill="#00c9ff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">INFINITY PROJECTS</text>
+  <rect x="780" y="155" width="320" height="320" rx="65" fill="#111113" stroke="#174b7e" stroke-width="2"/>
+  <path transform="translate(780 155) scale(5)" d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z" fill="#70bdff"/>
+  <circle cx="940" cy="83" r="6" fill="#3399ff"/><circle cx="1152" cy="315" r="5" fill="#70bdff"/><circle cx="728" cy="315" r="5" fill="#3399ff"/>
+  <path d="M940 83v27m212 205h-27M728 315h27" stroke="#3399ff" stroke-opacity=".38" stroke-dasharray="4 7"/>
+  <text x="82" y="125" fill="#70bdff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">INFINITY PROJECTS</text>
   <text x="82" y="153" fill="#9a9aa3" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="4">{eyebrow}</text>
   <text x="78" y="248" fill="#fafafa" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">{title_line_one}</text>
-  <text x="78" y="310" fill="url(#cyan)" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">{title_line_two}</text>
-  <rect x="82" y="342" width="88" height="4" rx="2" fill="url(#cyan)"/>
+  <text x="78" y="310" fill="#70bdff" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">{title_line_two}</text>
+  <rect x="82" y="342" width="88" height="4" rx="2" fill="#3399ff"/>
   <text x="82" y="398" fill="#a1a1aa" font-family="Inter,Arial,sans-serif" font-size="21">{subtitle}</text>
   <text x="82" y="546" fill="#9a9aa3" font-family="monospace" font-size="12" letter-spacing="2">{footer}</text>
-  <text x="1118" y="546" text-anchor="end" fill="#00c9ff" font-family="monospace" font-size="12" letter-spacing="2">{copy['locale']}</text>
+  <text x="1118" y="546" text-anchor="end" fill="#70bdff" font-family="monospace" font-size="12" letter-spacing="2">{copy['locale']}</text>
 </svg>
 '''
 
 
 def favicon() -> str:
-    return '''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Infinity Projects</title>
-  <defs>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70baff"/><stop offset=".55" stop-color="#00c9ff"/><stop offset="1" stop-color="#00bce8"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#0087c8" stop-opacity=".24"/><stop offset="1" stop-color="#0087c8" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="#111113"/>
-  <circle cx="256" cy="256" r="220" fill="url(#glow)"/>
-  <rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#29292e" stroke-width="8"/>
-  <text x="256" y="350" text-anchor="middle" fill="url(#cyan)" font-family="'Barlow Condensed',Inter,Arial,sans-serif" font-size="238" font-weight="800" letter-spacing="-17">IP</text>
+  <rect x="7.5" y="7.5" width="49" height="49" rx="13" fill="#111113" stroke="#174b7e"/>
+  <path d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z" fill="#70bdff"/>
 </svg>
 '''
 

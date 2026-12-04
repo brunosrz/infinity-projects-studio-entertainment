@@ -14,7 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations && tsc --noEmit",
-    "lint": "oxlint --deny-warnings",
+    "lint": "oxlint --deny-warnings --deny typescript/no-explicit-any --ignore-pattern src/routeTree.gen.ts --ignore-pattern 'src/paraglide/**'",
     "format": "prettier --write .",
     "check": "prettier --check .",
     "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations",

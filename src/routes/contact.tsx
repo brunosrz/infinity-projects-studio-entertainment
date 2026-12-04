@@ -42,14 +42,14 @@ function ContactPage() {
     },
   ];
   return (
-    <SiteLayout active="contact" compactFooter>
+    <SiteLayout active="contact">
       <PageHero
         label={m.contact_hero_label()}
         before={m.contact_hero_title_before()}
         after={m.contact_hero_title_after()}
         copy={m.contact_hero_copy()}
       />
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:px-12 lg:py-28">
+      <section className="mx-auto grid max-w-[1160px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:py-28">
         <div>
           <SectionLabel>{m.contact_hero_label()}</SectionLabel>
           <h2 className="font-display max-w-xl text-5xl leading-[.95] font-bold sm:text-6xl">

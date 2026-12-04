@@ -7,6 +7,13 @@ import { HomePage } from '../routes/index';
 import { ContactEmailCard, SiteHeader, SiteLayout } from './Site';
 
 describe('site header', () => {
+  it('renders the Bruno-style IP monogram without an image badge', () => {
+    render(<SiteHeader active="home" />);
+    const mark = screen.getByRole('img', { name: 'IP' });
+    expect(mark).toHaveClass('brand-mark');
+    expect(mark.querySelector('svg')).toHaveAttribute('viewBox', '0 0 64 64');
+  });
+
   it('provides the PT / EN switch and preserves the current route', () => {
     window.history.replaceState({}, '', '/contact');
     render(<SiteHeader active="contact" />);
@@ -55,7 +62,7 @@ describe('site header', () => {
 });
 
 describe('home hero actions', () => {
-  it('uses the accessible primary blue and rounded button shape', () => {
+  it('uses the Bruno blue, dark readable button text and rounded shape', () => {
     render(<HomePage />);
     const primary = screen.getByRole('link', {
       name: m.home_hero_primary(),
@@ -64,12 +71,8 @@ describe('home hero actions', () => {
       name: m.home_hero_about(),
     });
 
-    expect(primary).toHaveClass(
-      'bg-action-blue',
-      'text-white',
-      'rounded-[10px]',
-    );
-    expect(secondary).toHaveClass('rounded-[10px]');
+    expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
+    expect(secondary).toHaveClass('rounded-[.6rem]');
   });
 });
 
@@ -82,13 +85,9 @@ describe('contact actions', () => {
       name: m.contact_open_gmail(),
     });
 
-    expect(primary).toHaveClass(
-      'bg-action-blue',
-      'text-white',
-      'rounded-[10px]',
-    );
+    expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
     expect(primary).toHaveAttribute('href', expect.stringContaining('mailto:'));
-    expect(secondary).toHaveClass('rounded-[10px]');
+    expect(secondary).toHaveClass('rounded-[.6rem]');
     expect(secondary).toHaveAttribute('target', '_blank');
   });
 

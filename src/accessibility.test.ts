@@ -29,12 +29,15 @@ function contrastRatio(foreground: string, background: string) {
 
 describe('contrast and text legibility', () => {
   it('keeps the primary button text at WCAG AA contrast in its default state', () => {
-    const ratio = contrastRatio('#ffffff', colorToken('--action-blue'));
+    const ratio = contrastRatio(colorToken('--page'), colorToken('--blue'));
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 
   it('keeps the primary button text at WCAG AA contrast on hover', () => {
-    const ratio = contrastRatio('#ffffff', colorToken('--action-blue-strong'));
+    const ratio = contrastRatio(
+      colorToken('--page'),
+      colorToken('--blue-hover'),
+    );
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 

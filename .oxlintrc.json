@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oxc.rs/schemas/oxlint.json",
+  "rules": {
+    "typescript/no-restricted-types": [
+      "error",
+      {
+        "types": {
+          "object": {
+            "message": "Use an explicit type or a typed Record instead."
+          }
+        }
+      }
+    ]
+  }
+}

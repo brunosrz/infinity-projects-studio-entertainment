@@ -21,6 +21,23 @@ const paths = {
 
 type PageKey = keyof typeof paths;
 
+export function BrandMark({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      aria-label="IP"
+      role="img"
+      className={`brand-mark ${compact ? 'brand-mark-compact' : ''}`}
+    >
+      <svg aria-hidden="true" viewBox="0 0 64 64">
+        <path
+          d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export function SiteHeader({ active }: { active: PageKey }) {
   const locale = getLocale();
   const otherLocale = locale === 'pt' ? 'en' : 'pt';
@@ -33,33 +50,33 @@ export function SiteHeader({ active }: { active: PageKey }) {
   ];
 
   return (
-    <header className="border-line bg-page/90 relative z-30 border-b backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[84px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <header className="border-line bg-page/80 sticky top-0 z-30 border-b backdrop-blur-xl">
+      <div className="mx-auto flex min-h-16 max-w-[1160px] items-center justify-between px-4 sm:min-h-[72px] sm:px-8">
         <a
           href={localizeHref('/')}
           aria-label={m.site_logo_aria()}
-          className="flex items-center gap-3"
+          className="flex items-center gap-2.5"
         >
-          <img src="/favicon.svg" alt="" className="size-10" />
+          <BrandMark />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-lg font-bold tracking-[.06em]">
+            <span className="font-sans text-[.95rem] font-bold tracking-[-.04em]">
               INFINITY PROJECTS
             </span>
-            <span className="text-muted mt-1 text-[9px] tracking-[.28em]">
+            <span className="text-subtle mt-1 text-[9px] tracking-[.2em]">
               STUDIO ENTERTAINMENT
             </span>
           </span>
         </a>
         <nav
           aria-label={m.footer_navigation()}
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {navItems.map((item) => (
             <a
               key={item.key}
               href={localizeHref(paths[item.key])}
               aria-current={active === item.key ? 'page' : undefined}
-              className={`hover:text-blue text-xs font-semibold tracking-[.12em] transition-colors ${active === item.key ? 'text-blue' : 'text-muted'}`}
+              className={`hover:text-blue text-xs font-medium tracking-normal transition-colors ${active === item.key ? 'text-blue' : 'text-muted'}`}
             >
               {item.label}
             </a>
@@ -88,7 +105,7 @@ export function SiteHeader({ active }: { active: PageKey }) {
             aria-label={menuOpen ? m.nav_close_menu() : m.nav_open_menu()}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="border-line text-muted grid size-10 place-items-center rounded-full border md:hidden"
+            className="border-line text-muted grid size-10 place-items-center rounded-[.6rem] border md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -97,14 +114,14 @@ export function SiteHeader({ active }: { active: PageKey }) {
       <nav
         id="mobile-navigation"
         hidden={!menuOpen}
-        className="border-line bg-surface absolute inset-x-0 top-full grid gap-1 border-b px-5 py-4 md:hidden"
+        className="border-line bg-surface absolute inset-x-4 top-[calc(100%+.5rem)] grid gap-1 rounded-[.9rem] border p-2 shadow-2xl md:hidden"
       >
         {navItems.map((item) => (
           <a
             key={item.key}
             href={localizeHref(paths[item.key])}
             onClick={() => setMenuOpen(false)}
-            className={`rounded-lg px-4 py-3 text-sm tracking-widest ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
+            className={`min-h-11 rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
           >
             {item.label}
           </a>
@@ -114,66 +131,23 @@ export function SiteHeader({ active }: { active: PageKey }) {
   );
 }
 
-export function SiteFooter({ compact = false }: { compact?: boolean }) {
-  if (compact)
-    return (
-      <footer className="border-line text-subtle border-t px-5 py-8 text-center font-mono text-[9px] tracking-[.22em]">
-        © {new Date().getFullYear()} INFINITY PROJECTS STUDIO ENTERTAINMENT.{' '}
-        {m.all_rights_reserved()}
-      </footer>
-    );
+export function SiteFooter() {
   return (
-    <footer className="border-line bg-surface border-t">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr] lg:px-12">
-        <div>
-          <a href={localizeHref('/')} className="flex items-center gap-3">
-            <img src="/favicon.svg" alt="" className="size-10" />
-            <span className="font-display text-xl font-bold tracking-wider">
-              INFINITY PROJECTS
-            </span>
+    <footer className="border-line border-t">
+      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-5 px-4 py-6 sm:flex-row sm:items-center sm:px-8">
+        <a href={localizeHref('/')} className="flex items-center gap-2.5">
+          <BrandMark compact />
+          <span className="font-sans text-sm font-bold tracking-[-.04em]">
+            INFINITY PROJECTS
+          </span>
+        </a>
+        <p className="text-subtle text-xs">{m.footer_tagline()}</p>
+        <div className="text-subtle flex items-center gap-4 text-xs">
+          <a href="#main" className="hover:text-ink transition">
+            {m.back_to_top()}
           </a>
-          <p className="text-muted mt-5 max-w-sm text-sm leading-7">
-            {m.footer_tagline()}
-          </p>
+          <span>© {new Date().getFullYear()}</span>
         </div>
-        <div>
-          <h2 className="text-subtle font-mono text-[10px] tracking-[.24em]">
-            {m.footer_navigation()}
-          </h2>
-          <div className="text-muted mt-5 grid gap-3 text-sm">
-            {(['home', 'games', 'about', 'contact'] as const).map((key) => (
-              <a
-                key={key}
-                href={localizeHref(paths[key])}
-                className="hover:text-blue w-fit transition"
-              >
-                {
-                  {
-                    home: m.nav_home(),
-                    games: m.nav_games(),
-                    about: m.nav_about(),
-                    contact: m.nav_contact(),
-                  }[key]
-                }
-              </a>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-subtle font-mono text-[10px] tracking-[.24em]">
-            {m.footer_contact()}
-          </h2>
-          <a
-            href="mailto:projects.entertainment01@gmail.com"
-            className="text-muted hover:text-blue mt-5 inline-flex items-center gap-2 text-sm transition"
-          >
-            projects.entertainment01@gmail.com <ArrowUpRight size={14} />
-          </a>
-        </div>
-      </div>
-      <div className="border-line text-subtle border-t px-5 py-5 text-center font-mono text-[9px] tracking-[.22em]">
-        © {new Date().getFullYear()} INFINITY PROJECTS STUDIO ENTERTAINMENT.{' '}
-        {m.all_rights_reserved()}
       </div>
     </footer>
   );
@@ -182,11 +156,9 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
 export function SiteLayout({
   active,
   children,
-  compactFooter = false,
 }: {
   active: PageKey;
   children: ReactNode;
-  compactFooter?: boolean;
 }) {
   return (
     <>
@@ -198,7 +170,7 @@ export function SiteLayout({
       </a>
       <SiteHeader active={active} />
       <main id="main">{children}</main>
-      <SiteFooter compact={compactFooter} />
+      <SiteFooter />
     </>
   );
 }
@@ -215,21 +187,23 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="border-line relative isolate overflow-hidden border-b px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,transparent_49.9%,rgba(170,182,197,.07)_50%,transparent_50.1%),linear-gradient(rgba(170,182,197,.045)_1px,transparent_1px)] bg-[size:100%_100%,100%_56px] opacity-60" />
-      <div className="border-blue/10 after:border-blue/10 absolute top-0 -right-20 -z-10 size-[32rem] rounded-full border after:absolute after:inset-10 after:rounded-full after:border" />
-      <div className="mx-auto max-w-[1440px]">
+    <section className="border-line relative isolate overflow-hidden border-b px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(250,250,250,.15)_1px,transparent_1px)] bg-[size:22px_22px] opacity-[.12]" />
+      <div className="border-blue/10 after:border-blue/10 absolute -top-24 -right-20 -z-10 size-[32rem] rounded-full border after:absolute after:inset-10 after:rounded-full after:border" />
+      <div className="mx-auto grid min-h-[min(72svh,760px)] max-w-[1160px] content-center gap-8 md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-12">
         <p className="text-blue font-mono text-[10px] tracking-[.3em]">
           {label}
         </p>
-        <h1 className="font-display mt-7 max-w-5xl text-6xl leading-[.92] font-bold tracking-tight sm:text-8xl lg:text-[clamp(6rem,12vw,11rem)]">
+        <h1 className="font-display mt-7 max-w-5xl text-6xl leading-[.92] font-bold tracking-tight sm:text-8xl lg:text-[clamp(5rem,9vw,8rem)]">
           {before}
           <br />
           <span className="text-blue">{after}</span>
         </h1>
-        <p className="text-muted mt-8 max-w-2xl text-sm leading-7 sm:text-base">
-          {copy}
-        </p>
+        <div className="md:pt-20">
+          <p className="text-muted max-w-2xl text-sm leading-7 sm:text-base">
+            {copy}
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -240,15 +214,12 @@ export function GameCard({
   index,
   description,
   category,
-  variant = 'catalog',
 }: {
   game: 'leave' | 'tank';
   index: string;
   description: string;
   category: string;
-  variant?: 'home' | 'catalog';
 }) {
-  void variant;
   const title = game === 'leave' ? m.game_title_leave() : m.game_title_tank();
   const image =
     game === 'leave'
@@ -257,7 +228,7 @@ export function GameCard({
   return (
     <article
       id={game === 'leave' ? 'leave-this-place' : 'tank'}
-      className="group border-line bg-surface hover:border-blue/50 overflow-hidden rounded-sm border transition duration-500 hover:-translate-y-1"
+      className="group border-line bg-surface hover:border-blue/50 from-card to-page overflow-hidden rounded-[.95rem] border bg-gradient-to-br transition duration-500 hover:-translate-y-1"
     >
       <div className="bg-surface-raised relative aspect-[1.78] overflow-hidden">
         <img
@@ -308,9 +279,9 @@ export function StudioBanner({
   link?: { href: string; text: string };
 }) {
   return (
-    <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-      <div className="border-blue/10 absolute -top-40 -right-16 -z-10 size-[34rem] rounded-full border shadow-[0_0_100px_rgba(0,201,255,.08)]" />
-      <div className="mx-auto grid max-w-[1440px] items-end gap-10 md:grid-cols-[1.1fr_.9fr]">
+    <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+      <div className="border-blue/10 absolute -top-40 -right-16 -z-10 size-[34rem] rounded-full border shadow-[0_0_100px_rgba(51,153,255,.06)]" />
+      <div className="mx-auto grid max-w-[1160px] items-end gap-10 md:grid-cols-[1.1fr_.9fr]">
         <div>
           <p className="text-blue font-mono text-[10px] tracking-[.3em]">
             {label}
@@ -332,7 +303,7 @@ export function StudioBanner({
           {link && (
             <a
               href={link.href}
-              className="border-blue/50 text-blue hover:border-blue mt-7 inline-flex items-center gap-3 border-b pb-2 text-xs font-semibold tracking-[.14em] transition"
+              className="bg-blue hover:bg-blue-hover text-page mt-7 inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] px-5 py-3 text-xs font-semibold transition"
             >
               {link.text}
               <ArrowRight size={15} />
@@ -357,7 +328,7 @@ export function ScrollCue({ label }: { label: string }) {
 
 export function ContactEmailCard() {
   return (
-    <div className="border-line bg-surface border p-7 sm:p-9">
+    <div className="border-line bg-surface rounded-[.95rem] border p-7 sm:p-9">
       <div className="flex items-center justify-between gap-5">
         <span className="text-blue font-mono text-[9px] tracking-[.25em]">
           {m.contact_card_label()}
@@ -380,7 +351,7 @@ export function ContactEmailCard() {
       <div className="mt-5 flex flex-wrap gap-3">
         <a
           href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
-          className="bg-action-blue hover:bg-action-blue-strong rounded-[10px] px-5 py-3 text-[10px] font-bold tracking-[.12em] text-white transition"
+          className="bg-blue hover:bg-blue-hover text-page rounded-[.6rem] px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
         >
           {m.contact_send_email()}
         </a>
@@ -388,7 +359,7 @@ export function ContactEmailCard() {
           href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(m.contact_email())}`}
           target="_blank"
           rel="noreferrer"
-          className="border-line text-muted hover:border-blue hover:text-blue rounded-[10px] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+          className="border-line text-muted hover:border-blue hover:text-blue rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
         >
           {m.contact_open_gmail()}
         </a>

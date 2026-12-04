@@ -13,8 +13,6 @@
   --color-line: var(--line);
   --color-blue: var(--blue);
   --color-blue-strong: var(--blue-strong);
-  --color-action-blue: var(--action-blue);
-  --color-action-blue-strong: var(--action-blue-strong);
 }
 
 :root {
@@ -26,16 +24,15 @@
   -moz-osx-font-smoothing: grayscale;
   --page: #111113;
   --surface: #18181b;
-  --surface-raised: #202024;
+  --surface-raised: #1d1d20;
   --card: #1c1c20;
   --ink: #fafafa;
   --muted: #a1a1aa;
   --subtle: #9a9aa3;
   --line: #29292e;
-  --blue: #00c9ff;
-  --blue-strong: #00bce8;
-  --action-blue: #1875c9;
-  --action-blue-strong: #1468b3;
+  --blue: #3399ff;
+  --blue-strong: #72bcff;
+  --blue-hover: #4aa5ff;
 }
 
 html {
@@ -44,7 +41,13 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--page);
+  background:
+    radial-gradient(
+      ellipse at 50% -25%,
+      rgba(51, 153, 255, 0.09),
+      transparent 48%
+    ),
+    var(--page);
   color: var(--ink);
 }
 a {
@@ -54,6 +57,36 @@ a {
 ::selection {
   color: var(--page);
   background: var(--blue);
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(51, 153, 255, 0.38);
+  border-radius: 8px;
+  background: rgba(51, 153, 255, 0.12);
+  color: #72bcff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.brand-mark-compact {
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .locale-toggle {
@@ -84,7 +117,7 @@ a {
 }
 
 .locale-toggle-next {
-  color: var(--blue);
+  color: var(--blue-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

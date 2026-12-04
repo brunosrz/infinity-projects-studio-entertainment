@@ -18,17 +18,17 @@ export const Route = createFileRoute('/')({
 export function HomePage() {
   return (
     <SiteLayout active="home">
-      <section className="relative isolate flex min-h-[calc(100svh-84px)] items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,rgba(0,135,200,.18),transparent_48%),linear-gradient(115deg,#111113_15%,#131f2e_65%,#111113_100%)] opacity-80" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,transparent_49.9%,rgba(170,182,197,.07)_50%,transparent_50.1%),linear-gradient(rgba(170,182,197,.045)_1px,transparent_1px)] bg-[size:100%_100%,100%_56px] opacity-50" />
-        <div className="border-blue/10 after:border-blue/10 before:border-blue/10 absolute top-1/2 -right-28 -z-10 aspect-square w-[min(75vw,850px)] -translate-y-1/2 rounded-full border before:absolute before:inset-[22%] before:rounded-full before:border before:content-[''] after:absolute after:inset-[10%] after:rounded-full after:border after:content-['']" />
-        <div className="bg-blue absolute top-[23%] right-[17%] -z-10 size-3 rounded-full shadow-[0_0_30px_8px_rgba(0,201,255,.55)]" />
-        <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+      <section className="relative isolate flex min-h-[calc(100svh-64px)] items-center overflow-hidden px-5 py-16 sm:min-h-[calc(100svh-72px)] sm:px-8 sm:py-20">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,rgba(51,153,255,.12),transparent_48%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(250,250,250,.15)_1px,transparent_1px)] bg-[size:22px_22px] opacity-[.12]" />
+        <div className="border-blue/15 after:border-blue/10 before:border-blue/10 absolute top-1/2 -right-28 -z-10 aspect-square w-[min(75vw,760px)] -translate-y-1/2 rounded-full border before:absolute before:inset-[22%] before:rounded-full before:border before:content-[''] after:absolute after:inset-[10%] after:rounded-full after:border after:content-['']" />
+        <div className="bg-blue absolute top-[23%] right-[17%] -z-10 size-2 rounded-full shadow-[0_0_24px_6px_rgba(51,153,255,.4)]" />
+        <div className="mx-auto grid w-full max-w-[1160px] items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
           <div className="relative z-10 max-w-3xl">
             <p className="text-blue font-mono text-[10px] tracking-[.32em]">
               {m.home_hero_label()}
             </p>
-            <h1 className="font-display mt-8 text-[clamp(4.2rem,10vw,9rem)] leading-[.8] font-bold tracking-[-.035em]">
+            <h1 className="font-display mt-7 text-[clamp(4rem,8.2vw,7.4rem)] leading-[.86] font-bold tracking-[-.035em]">
               {m.home_hero_title_imagine()}
               <br />
               <span className="text-blue">{m.home_hero_title_create()}</span>
@@ -41,28 +41,28 @@ export function HomePage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href={localizeHref('/games')}
-                className="bg-action-blue hover:bg-action-blue-strong inline-flex items-center gap-4 rounded-[10px] px-6 py-4 text-[10px] font-bold tracking-[.16em] text-white transition"
+                className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] px-5 py-3 text-[10px] font-bold tracking-[.1em] transition"
               >
                 {m.home_hero_primary()}
                 <ArrowUpRight size={15} />
               </a>
               <a
                 href={localizeHref('/sobre')}
-                className="border-line text-ink hover:border-blue hover:text-blue inline-flex items-center gap-4 rounded-[10px] border px-6 py-4 text-[10px] font-bold tracking-[.16em] transition"
+                className="border-line text-ink hover:border-blue hover:text-blue inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.1em] transition"
               >
                 {m.home_hero_about()}
               </a>
             </div>
             <ScrollCue label={m.home_scroll()} />
           </div>
-          <div className="relative mx-auto flex aspect-square w-full max-w-[540px] items-center justify-center">
+          <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center">
             <div className="border-blue/15 absolute inset-[8%] rounded-full border" />
             <div className="border-line absolute inset-[20%] rounded-full border border-dashed" />
-            <div className="border-blue/20 absolute inset-[34%] rounded-full border shadow-[0_0_100px_rgba(0,201,255,.08)]" />
-            <div className="border-blue/20 bg-surface/90 relative grid size-[48%] place-items-center border shadow-[0_20px_90px_rgba(0,0,0,.45)] backdrop-blur">
-              <div className="border-line absolute inset-3 border" />
-              <span className="font-display text-blue text-[clamp(6rem,15vw,11rem)] leading-none font-bold tracking-[-.1em]">
-                ∞
+            <div className="border-blue/20 absolute inset-[34%] rounded-full border shadow-[0_0_100px_rgba(51,153,255,.08)]" />
+            <div className="border-line bg-surface/90 relative grid size-[48%] place-items-center rounded-[1.7rem] border shadow-[0_20px_90px_rgba(0,0,0,.45)] backdrop-blur">
+              <div className="border-line absolute inset-3 rounded-[1.1rem] border" />
+              <span className="font-display text-blue text-[clamp(5rem,12vw,8rem)] leading-none font-bold tracking-[-.1em]">
+                IP
               </span>
               <span className="text-subtle absolute bottom-6 font-mono text-[8px] tracking-[.3em]">
                 IP / STUDIO
@@ -79,7 +79,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="mx-auto max-w-[1160px] px-5 py-20 sm:px-8 lg:py-28">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-blue font-mono text-[10px] tracking-[.28em]">
@@ -99,14 +99,12 @@ export function HomePage() {
             index="01"
             category={m.game_category_leave()}
             description={m.game_description_leave_home()}
-            variant="home"
           />
           <GameCard
             game="tank"
             index="02"
             category={m.game_category_tank()}
             description={m.game_description_tank_home()}
-            variant="home"
           />
         </div>
       </section>
