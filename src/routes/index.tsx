@@ -24,7 +24,7 @@ export function HomePage() {
             <p className="text-blue flex items-center gap-2.5 font-mono text-[10px] tracking-[.24em]">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full bg-[#77d6a2] shadow-[0_0_14px_rgba(119,214,162,.7)]"
+                className="size-2 rounded-full bg-[#00c9ff] shadow-[0_0_14px_rgba(0,201,255,.75)]"
               />
               {m.home_hero_label()}
             </p>

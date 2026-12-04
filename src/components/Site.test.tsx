@@ -148,6 +148,11 @@ describe('home hero actions', () => {
     expect(document.body).not.toHaveTextContent('MUNDOS PARA EXPLORAR');
     expect(document.body).not.toHaveTextContent('IPESTÚDIO INDEPENDENTE');
     expect(document.body).not.toHaveTextContent('ROLE PARA EXPLORAR');
+    expect(
+      screen
+        .getByText(m.home_hero_label())
+        .querySelector('span[aria-hidden="true"]'),
+    ).toHaveClass('bg-[#00c9ff]', 'shadow-[0_0_14px_rgba(0,201,255,.75)]');
   });
 
   it('limits hero-to-projects spacing to 48px per section', () => {
