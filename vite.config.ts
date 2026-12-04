@@ -10,6 +10,7 @@ export default defineConfig({
     paraglideVitePlugin({
       project: './project.inlang',
       outdir: './src/paraglide',
+      cookieName: 'INFINITY_PROJECTS_LOCALE',
       strategy: ['url', 'cookie', 'baseLocale'],
     }),
     tanstackStart({ srcDirectory: 'src' }),

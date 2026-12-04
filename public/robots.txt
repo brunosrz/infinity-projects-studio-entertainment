@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zueira.brunosrz.com/sitemap.xml
+Sitemap: https://infinity.brunosrz.com/sitemap.xml

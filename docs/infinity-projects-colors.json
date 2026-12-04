@@ -1,0 +1,424 @@
+{
+  "generatedAt": "2026-12-04T03:15:18.697Z",
+  "source": "https://infinity-projects-studio.netlify.app/",
+  "colors": [
+    {
+      "name": "color-001-FFFFFF",
+      "hex": "#ffffff",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+      },
+      "oklch": "oklch(100.0% 0.000 89.9)",
+      "tailwindNearest": "zinc-50"
+    },
+    {
+      "name": "color-002-00C9FF",
+      "hex": "#00c9ff",
+      "rgb": {
+        "r": 0,
+        "g": 201,
+        "b": 255,
+        "a": 1
+      },
+      "oklch": "oklch(77.9% 0.149 226.0)",
+      "tailwindNearest": "sky-400"
+    },
+    {
+      "name": "color-003-8190A1",
+      "hex": "#8190a1",
+      "rgb": {
+        "r": 129,
+        "g": 144,
+        "b": 161,
+        "a": 1
+      },
+      "oklch": "oklch(64.7% 0.031 251.6)",
+      "tailwindNearest": "slate-400"
+    },
+    {
+      "name": "color-004-AAB6C5",
+      "hex": "#aab6c5",
+      "rgb": {
+        "r": 170,
+        "g": 182,
+        "b": 197,
+        "a": 1
+      },
+      "oklch": "oklch(77.2% 0.025 254.0)",
+      "tailwindNearest": "gray-400"
+    },
+    {
+      "name": "color-005-031019",
+      "hex": "#031019",
+      "rgb": {
+        "r": 3,
+        "g": 16,
+        "b": 25,
+        "a": 1
+      },
+      "oklch": "oklch(16.5% 0.028 237.5)",
+      "tailwindNearest": "neutral-950"
+    },
+    {
+      "name": "color-006-F4F9F9",
+      "hex": "#f4f9f9",
+      "rgb": {
+        "r": 244,
+        "g": 249,
+        "b": 249,
+        "a": 1
+      },
+      "oklch": "oklch(97.8% 0.005 197.1)",
+      "tailwindNearest": "slate-50"
+    },
+    {
+      "name": "color-007-59697A",
+      "hex": "#59697a",
+      "rgb": {
+        "r": 89,
+        "g": 105,
+        "b": 122,
+        "a": 1
+      },
+      "oklch": "oklch(51.4% 0.033 250.1)",
+      "tailwindNearest": "gray-500"
+    },
+    {
+      "name": "color-008-77899C",
+      "hex": "#77899c",
+      "rgb": {
+        "r": 119,
+        "g": 137,
+        "b": 156,
+        "a": 1
+      },
+      "oklch": "oklch(62.2% 0.036 249.8)",
+      "tailwindNearest": "slate-500"
+    },
+    {
+      "name": "color-009-637486",
+      "hex": "#637486",
+      "rgb": {
+        "r": 99,
+        "g": 116,
+        "b": 134,
+        "a": 1
+      },
+      "oklch": "oklch(55.2% 0.035 249.9)",
+      "tailwindNearest": "slate-500"
+    },
+    {
+      "name": "color-010-8999AA",
+      "hex": "#8999aa",
+      "rgb": {
+        "r": 137,
+        "g": 153,
+        "b": 170,
+        "a": 1
+      },
+      "oklch": "oklch(67.6% 0.031 249.9)",
+      "tailwindNearest": "slate-400"
+    },
+    {
+      "name": "color-011-FFFFFF",
+      "hex": "#ffffff0f",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.06
+      },
+      "oklch": "oklch(100.0% 0.000 89.9 / 0.06)",
+      "tailwindNearest": "zinc-50"
+    },
+    {
+      "name": "color-012-8292A5",
+      "hex": "#8292a5",
+      "rgb": {
+        "r": 130,
+        "g": 146,
+        "b": 165,
+        "a": 1
+      },
+      "oklch": "oklch(65.4% 0.034 252.8)",
+      "tailwindNearest": "slate-400"
+    },
+    {
+      "name": "color-013-93A3B5",
+      "hex": "#93a3b5",
+      "rgb": {
+        "r": 147,
+        "g": 163,
+        "b": 181,
+        "a": 1
+      },
+      "oklch": "oklch(70.9% 0.032 251.4)",
+      "tailwindNearest": "slate-400"
+    },
+    {
+      "name": "color-014-718196",
+      "hex": "#718196",
+      "rgb": {
+        "r": 113,
+        "g": 129,
+        "b": 150,
+        "a": 1
+      },
+      "oklch": "oklch(59.8% 0.037 255.3)",
+      "tailwindNearest": "slate-500"
+    },
+    {
+      "name": "color-015-D5E3E6",
+      "hex": "#d5e3e6",
+      "rgb": {
+        "r": 213,
+        "g": 227,
+        "b": 230,
+        "a": 1
+      },
+      "oklch": "oklch(90.6% 0.016 212.0)",
+      "tailwindNearest": "zinc-200"
+    },
+    {
+      "name": "color-016-FFFFFF",
+      "hex": "#ffffff33",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.2
+      },
+      "oklch": "oklch(100.0% 0.000 89.9 / 0.2)",
+      "tailwindNearest": "zinc-50"
+    },
+    {
+      "name": "color-017-FFFFFF",
+      "hex": "#ffffff17",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.09
+      },
+      "oklch": "oklch(100.0% 0.000 89.9 / 0.09)",
+      "tailwindNearest": "zinc-50"
+    },
+    {
+      "name": "color-018-00BCE8",
+      "hex": "#00bce8",
+      "rgb": {
+        "r": 0,
+        "g": 188,
+        "b": 232,
+        "a": 1
+      },
+      "oklch": "oklch(73.8% 0.137 222.6)",
+      "tailwindNearest": "sky-400"
+    },
+    {
+      "name": "color-019-111B29",
+      "hex": "#111b29",
+      "rgb": {
+        "r": 17,
+        "g": 27,
+        "b": 41,
+        "a": 1
+      },
+      "oklch": "oklch(22.0% 0.031 256.9)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-020-101925",
+      "hex": "#101925",
+      "rgb": {
+        "r": 16,
+        "g": 25,
+        "b": 37,
+        "a": 1
+      },
+      "oklch": "oklch(21.1% 0.027 255.8)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-021-080C13",
+      "hex": "#080c13f0",
+      "rgb": {
+        "r": 8,
+        "g": 12,
+        "b": 19,
+        "a": 0.94
+      },
+      "oklch": "oklch(15.4% 0.017 260.8 / 0.94)",
+      "tailwindNearest": "zinc-950"
+    },
+    {
+      "name": "color-022-00C9FF",
+      "hex": "#00c9ff1f",
+      "rgb": {
+        "r": 0,
+        "g": 201,
+        "b": 255,
+        "a": 0.12
+      },
+      "oklch": "oklch(77.9% 0.149 226.0 / 0.12)",
+      "tailwindNearest": "sky-400"
+    },
+    {
+      "name": "color-023-0087C8",
+      "hex": "#0087c82e",
+      "rgb": {
+        "r": 0,
+        "g": 135,
+        "b": 200,
+        "a": 0.18
+      },
+      "oklch": "oklch(59.5% 0.138 240.6 / 0.18)",
+      "tailwindNearest": "sky-600"
+    },
+    {
+      "name": "color-024-080C13",
+      "hex": "#080c13",
+      "rgb": {
+        "r": 8,
+        "g": 12,
+        "b": 19,
+        "a": 1
+      },
+      "oklch": "oklch(15.4% 0.017 260.8)",
+      "tailwindNearest": "zinc-950"
+    },
+    {
+      "name": "color-025-101C2A",
+      "hex": "#101c2a",
+      "rgb": {
+        "r": 16,
+        "g": 28,
+        "b": 42,
+        "a": 1
+      },
+      "oklch": "oklch(22.3% 0.032 253.0)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-026-07121E",
+      "hex": "#07121e",
+      "rgb": {
+        "r": 7,
+        "g": 18,
+        "b": 30,
+        "a": 1
+      },
+      "oklch": "oklch(17.8% 0.030 251.1)",
+      "tailwindNearest": "slate-900"
+    },
+    {
+      "name": "color-027-0B111B",
+      "hex": "#0b111b",
+      "rgb": {
+        "r": 11,
+        "g": 17,
+        "b": 27,
+        "a": 1
+      },
+      "oklch": "oklch(17.7% 0.023 260.4)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-028-101D2D",
+      "hex": "#101d2d",
+      "rgb": {
+        "r": 16,
+        "g": 29,
+        "b": 45,
+        "a": 1
+      },
+      "oklch": "oklch(22.7% 0.036 254.3)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-029-0A111B",
+      "hex": "#0a111b",
+      "rgb": {
+        "r": 10,
+        "g": 17,
+        "b": 27,
+        "a": 1
+      },
+      "oklch": "oklch(17.6% 0.024 257.3)",
+      "tailwindNearest": "gray-900"
+    },
+    {
+      "name": "color-030-060A10",
+      "hex": "#060a10",
+      "rgb": {
+        "r": 6,
+        "g": 10,
+        "b": 16,
+        "a": 1
+      },
+      "oklch": "oklch(14.3% 0.015 255.2)",
+      "tailwindNearest": "zinc-950"
+    },
+    {
+      "name": "color-031-FFFFFF",
+      "hex": "#ffffff14",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.08
+      },
+      "oklch": "oklch(100.0% 0.000 89.9 / 0.08)",
+      "tailwindNearest": "zinc-50"
+    },
+    {
+      "name": "color-032-142B34",
+      "hex": "#142b34",
+      "rgb": {
+        "r": 20,
+        "g": 43,
+        "b": 52,
+        "a": 1
+      },
+      "oklch": "oklch(27.5% 0.033 225.5)",
+      "tailwindNearest": "gray-800"
+    },
+    {
+      "name": "color-033-0E1E25",
+      "hex": "#0e1e25",
+      "rgb": {
+        "r": 14,
+        "g": 30,
+        "b": 37,
+        "a": 1
+      },
+      "oklch": "oklch(22.4% 0.026 227.9)",
+      "tailwindNearest": "gray-900"
+    }
+  ],
+  "gradients": [
+    {
+      "name": "gradient-1",
+      "kind": "Radial Gradient",
+      "css": "radial-gradient(at 80% 50%, rgba(0, 135, 200, 0.18), rgba(0, 0, 0, 0) 48%)"
+    },
+    {
+      "name": "gradient-2",
+      "kind": "Linear Gradient",
+      "css": "linear-gradient(115deg, rgb(8, 12, 19) 15%, rgb(16, 28, 42) 65%, rgb(7, 18, 30) 100%)"
+    },
+    {
+      "name": "gradient-3",
+      "kind": "Linear Gradient",
+      "css": "linear-gradient(110deg, rgb(16, 29, 45), rgb(10, 17, 27))"
+    },
+    {
+      "name": "gradient-4",
+      "kind": "Linear Gradient",
+      "css": "linear-gradient(rgb(20, 43, 52), rgb(14, 30, 37))"
+    }
+  ]
+}

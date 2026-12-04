@@ -1,71 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
-@theme {
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-mono: 'DM Mono', monospace;
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-blue-strong: var(--blue-strong);
 }
 
 :root {
-  font-family: 'Space Grotesk', sans-serif;
-  color: #faf9f6;
-  background: #101012;
+  color-scheme: dark;
+  font-family: 'Inter', sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
+  --page: #111113;
+  --surface: #18181b;
+  --surface-raised: #202024;
+  --card: #1c1c20;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --subtle: #9a9aa3;
+  --line: #29292e;
+  --blue: #00c9ff;
+  --blue-strong: #00bce8;
 }
 
 html {
   scroll-behavior: smooth;
 }
 body {
-  margin: 0;
   min-width: 320px;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+a {
+  color: inherit;
+  text-decoration: none;
 }
 ::selection {
-  color: #101012;
-  background: #f7b84b;
-}
-
-.member-panel {
-  background: #1a1a1e;
-  grid-template-columns: minmax(0, 1fr);
-}
-.member-identity {
-  background: linear-gradient(145deg, #9f1d2e, #e34450);
-}
-.member-blue .member-identity {
-  background: linear-gradient(145deg, #174a8b, #3985ce);
-}
-.member-violet .member-identity {
-  background: linear-gradient(145deg, #56359b, #9573d5);
-}
-.member-amber .member-identity {
-  background: linear-gradient(145deg, #98521b, #d88935);
-}
-.member-mint .member-identity {
-  background: linear-gradient(145deg, #176c5c, #3ba58a);
-}
-.member-panel:nth-child(even) .member-identity {
-  background: linear-gradient(145deg, #174a8b, #3985ce);
-}
-.member-panel:nth-child(even).member-violet .member-identity {
-  background: linear-gradient(145deg, #56359b, #9573d5);
-}
-.member-panel:nth-child(even).member-mint .member-identity {
-  background: linear-gradient(145deg, #176c5c, #3ba58a);
-}
-
-@media (min-width: 64rem) {
-  .member-panel {
-    grid-template-columns: 30% 70%;
-  }
-
-  .member-panel--reverse {
-    grid-template-columns: 70% 30%;
-  }
+  color: var(--page);
+  background: var(--blue);
 }
 
 @media (prefers-reduced-motion: reduce) {
