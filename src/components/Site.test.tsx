@@ -161,8 +161,9 @@ describe('studio banner identity', () => {
     );
 
     const infinity = container.querySelector('svg[aria-hidden="true"]');
-    expect(infinity).toHaveClass('pointer-events-none', '-z-10');
+    expect(infinity).toHaveClass('infinity-watermark', 'pointer-events-none');
     expect(infinity).toHaveClass('text-[#00c9ff]/[0.055]');
+    expect(infinity?.parentElement).toHaveClass('grid', 'place-items-center');
   });
 });
 
