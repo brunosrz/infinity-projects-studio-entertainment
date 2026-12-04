@@ -25,11 +25,26 @@ describe('LeaveThisPlaceMedia', () => {
   it('embeds the official presentation with an accessible title', () => {
     render(<LeaveThisPlaceMedia />);
 
-    expect(
-      screen.getByTitle(m.game_leave_trailer_iframe_title()),
-    ).toHaveAttribute(
+    const video = screen.getByTitle(m.game_leave_trailer_iframe_title());
+    const gallery = screen.getByRole('list', {
+      name: m.game_leave_gallery_title(),
+    });
+    const details = screen
+      .getByText(m.game_leave_genre_value())
+      .closest('aside');
+    const videoDetailsLayout =
+      video.parentElement?.parentElement?.parentElement;
+
+    expect(video).toHaveAttribute(
       'src',
       'https://www.youtube-nocookie.com/embed/O49sXyvO4YE?rel=0',
+    );
+    expect(
+      video.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(details?.parentElement).toBe(videoDetailsLayout);
+    expect(videoDetailsLayout).toHaveClass(
+      'lg:grid-cols-[minmax(0,1.5fr)_minmax(17rem,1fr)]',
     );
   });
 });
