@@ -33,18 +33,24 @@ describe('site header', () => {
       'no',
     );
     expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveClass(
+      'rounded-[.55rem]',
+      'px-3',
+      'py-2',
+    );
+    expect(screen.getByRole('link', { name: m.nav_contact() })).not.toHaveClass(
       'bg-blue',
-      'text-page',
-      'h-[38px]',
     );
   });
 
-  it('links to the homepage projects section instead of a separate games page', () => {
+  it('keeps the navigation focused on home, about and contact', () => {
     render(<SiteHeader active="home" />);
 
-    expect(
-      screen.getByRole('link', { name: m.nav_projects() }),
-    ).toHaveAttribute('href', '/#projects');
+    const desktopLinks = document.querySelectorAll('header > nav a');
+    expect(desktopLinks).toHaveLength(3);
+    expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveAttribute(
+      'href',
+      '/contact',
+    );
     expect(document.querySelector('a[href="/games"]')).toBeNull();
   });
 

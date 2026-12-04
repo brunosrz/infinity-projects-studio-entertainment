@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { m } from '../paraglide/messages.js';
-import { PageHero, SectionLabel, SiteLayout } from '../components/Site.js';
+import { PageHero, SiteLayout } from '../components/Site.js';
 import { getPageMeta } from '../utils/page-meta.js';
 
 export const Route = createFileRoute('/about')({
@@ -10,6 +10,30 @@ export const Route = createFileRoute('/about')({
 });
 
 function AboutPage() {
+  const sections = [
+    {
+      label: '01 / INFINITY PROJECTS',
+      title: m.about_who_title(),
+      paragraphs: [m.about_who_body_one(), m.about_who_body_two()],
+    },
+    {
+      label: m.about_section_craft(),
+      title: m.about_what_title(),
+      paragraphs: [m.about_what_body_one(), m.about_what_body_two()],
+    },
+    {
+      label: m.about_section_future(),
+      title: m.about_vision_title(),
+      paragraphs: [m.about_vision_body_one(), m.about_vision_body_two()],
+    },
+    {
+      label: m.about_section_promise(),
+      title: m.about_commitment_title(),
+      paragraphs: [m.about_commitment()],
+      quote: m.about_quote(),
+    },
+  ];
+
   return (
     <SiteLayout active="about">
       <PageHero
@@ -18,59 +42,38 @@ function AboutPage() {
         after={m.about_title_after()}
         copy={m.about_intro()}
       />
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
-          <div>
-            <SectionLabel>01 / INFINITY PROJECTS</SectionLabel>
-            <h2 className="font-display text-4xl font-bold sm:text-5xl">
-              {m.about_who_title()}
-            </h2>
-          </div>
-          <div className="text-muted space-y-6 text-sm leading-8 sm:text-base">
-            <p>{m.about_who_body_one()}</p>
-            <p>{m.about_who_body_two()}</p>
-          </div>
-        </section>
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
-          <div>
-            <SectionLabel>{m.about_section_craft()}</SectionLabel>
-            <h2 className="font-display text-4xl font-bold sm:text-5xl">
-              {m.about_what_title()}
-            </h2>
-          </div>
-          <div className="text-muted space-y-6 text-sm leading-8 sm:text-base">
-            <p>{m.about_what_body_one()}</p>
-            <p>{m.about_what_body_two()}</p>
-          </div>
-        </section>
-        <section className="border-line grid gap-10 border-b py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
-          <div>
-            <SectionLabel>{m.about_section_future()}</SectionLabel>
-            <h2 className="font-display text-4xl font-bold sm:text-5xl">
-              {m.about_vision_title()}
-            </h2>
-          </div>
-          <div className="text-muted space-y-6 text-sm leading-8 sm:text-base">
-            <p>{m.about_vision_body_one()}</p>
-            <p>{m.about_vision_body_two()}</p>
-          </div>
-        </section>
-        <section className="grid gap-10 py-12 md:grid-cols-[.7fr_1.3fr] md:gap-16">
-          <div>
-            <SectionLabel>{m.about_section_promise()}</SectionLabel>
-            <h2 className="font-display text-4xl font-bold sm:text-5xl">
-              {m.about_commitment_title()}
-            </h2>
-          </div>
-          <div>
-            <p className="text-muted text-sm leading-8 sm:text-base">
-              {m.about_commitment()}
-            </p>
-            <blockquote className="border-blue font-display mt-12 border-l-2 pl-6 text-2xl leading-snug font-semibold sm:text-3xl">
-              “{m.about_quote()}”
-            </blockquote>
-          </div>
-        </section>
+      <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
+        <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
+          {sections.map(({ label, title, paragraphs, quote }) => (
+            <article
+              key={label}
+              className="border-line bg-surface relative isolate overflow-hidden rounded-[1rem] border p-6 sm:p-8"
+            >
+              <div
+                aria-hidden="true"
+                className="border-blue/10 pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border"
+              />
+              <div className="relative z-10">
+                <p className="text-blue font-mono text-[9px] tracking-[.28em]">
+                  {label}
+                </p>
+                <h2 className="font-display mt-4 text-3xl leading-tight font-bold sm:text-4xl">
+                  {title}
+                </h2>
+                <div className="border-line text-muted mt-5 space-y-4 border-t pt-5 text-sm leading-7 sm:text-base">
+                  {paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                {quote && (
+                  <blockquote className="border-blue/60 font-display mt-5 border-l-2 pl-4 text-lg leading-snug font-semibold sm:text-xl">
+                    “{quote}”
+                  </blockquote>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </SiteLayout>
   );

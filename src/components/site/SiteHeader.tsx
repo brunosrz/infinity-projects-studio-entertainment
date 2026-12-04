@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { m } from '../../paraglide/messages.js';
 import { getLocale, localizeHref } from '../../paraglide/runtime.js';
@@ -11,23 +11,23 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const navItems: {
-    id: string;
+    id: SitePageKey;
     key: SitePageKey;
     label: string;
     href: string;
   }[] = [
     { id: 'home', key: 'home', label: m.nav_home(), href: localizeHref('/') },
     {
-      id: 'projects',
-      key: 'home',
-      label: m.nav_projects(),
-      href: localizeHref('/#projects'),
-    },
-    {
       id: 'about',
       key: 'about',
       label: m.nav_about(),
       href: localizeHref(paths.about),
+    },
+    {
+      id: 'contact',
+      key: 'contact',
+      label: m.nav_contact(),
+      href: localizeHref(paths.contact),
     },
   ];
 
@@ -63,11 +63,7 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
             <a
               key={item.id}
               href={item.href}
-              aria-current={
-                active === item.key && item.id !== 'projects'
-                  ? 'page'
-                  : undefined
-              }
+              aria-current={active === item.key ? 'page' : undefined}
               className={`hover:text-ink rounded-[.55rem] px-3 py-2 text-xs font-medium transition-colors ${active === item.key ? 'text-ink' : 'text-muted'}`}
             >
               {item.label}
@@ -75,14 +71,6 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a
-            href={localizeHref(paths.contact)}
-            aria-current={active === 'contact' ? 'page' : undefined}
-            className="bg-blue hover:bg-blue-hover text-page hidden h-[38px] items-center gap-1 rounded-[.6rem] px-3 text-xs font-semibold transition md:inline-flex"
-          >
-            {m.nav_contact()}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
           <a
             href={localizeHref(paths[active], { locale: otherLocale })}
             aria-label={m.language_switch_aria({
@@ -127,14 +115,6 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
             {item.label}
           </a>
         ))}
-        <a
-          href={localizeHref(paths.contact)}
-          onClick={() => setMenuOpen(false)}
-          className="bg-blue hover:bg-blue-hover text-page mt-1 flex min-h-11 items-center justify-between rounded-[.6rem] px-4 py-3 text-sm font-semibold"
-        >
-          {m.nav_contact()}
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
       </nav>
     </header>
   );
