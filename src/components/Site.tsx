@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Infinity as InfinitySymbol,
   Mail,
   Menu,
   MoveUpRight,
@@ -299,6 +300,11 @@ export function StudioBanner({
   return (
     <section className="border-line bg-surface relative isolate overflow-hidden border-y px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div className="border-blue/10 absolute -top-40 -right-16 -z-10 size-[34rem] rounded-full border shadow-[0_0_100px_rgba(51,153,255,.06)]" />
+      <InfinitySymbol
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-[8%] -z-10 h-auto w-[clamp(12rem,30vw,24rem)] -translate-y-1/2 text-[#00c9ff]/[0.055]"
+        strokeWidth={2.5}
+      />
       <div className="mx-auto grid max-w-[1160px] items-end gap-10 md:grid-cols-[1.1fr_.9fr]">
         <div>
           <p className="text-blue font-mono text-[10px] tracking-[.3em]">

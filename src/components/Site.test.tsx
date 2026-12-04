@@ -4,7 +4,13 @@ import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { m } from '../paraglide/messages.js';
 import { HomePage } from '../routes/index';
-import { ContactEmailCard, SiteFooter, SiteHeader, SiteLayout } from './Site';
+import {
+  ContactEmailCard,
+  SiteFooter,
+  SiteHeader,
+  SiteLayout,
+  StudioBanner,
+} from './Site';
 
 describe('site header', () => {
   it('renders the original three-line wordmark without translating it', () => {
@@ -131,6 +137,24 @@ describe('home hero actions', () => {
     expect(document.body).not.toHaveTextContent('JOGOS NO PORTFÓLIO');
     expect(document.body).not.toHaveTextContent('MUNDOS PARA EXPLORAR');
     expect(document.body).not.toHaveTextContent('IPESTÚDIO INDEPENDENTE');
+  });
+});
+
+describe('studio banner identity', () => {
+  it('renders a subtle infinity symbol behind the banner content', () => {
+    const { container } = render(
+      <StudioBanner
+        before="Ideas"
+        middle=""
+        after="become games"
+        copy="A studio description."
+        label="STUDIO"
+      />,
+    );
+
+    const infinity = container.querySelector('svg[aria-hidden="true"]');
+    expect(infinity).toHaveClass('pointer-events-none', '-z-10');
+    expect(infinity).toHaveClass('text-[#00c9ff]/[0.055]');
   });
 });
 
