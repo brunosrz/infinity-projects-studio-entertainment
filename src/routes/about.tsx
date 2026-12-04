@@ -24,7 +24,7 @@ export function AboutPage() {
       label: m.about_section_craft(),
       title: m.about_what_title(),
       paragraphs: [m.about_what_body_one(), m.about_what_body_two()],
-      color: 'bg-gradient-to-br from-[#174a8b] to-[#3985ce]',
+      color: 'bg-gradient-to-br from-[#3b2d78] to-[#4c68b8]',
     },
     {
       number: '03',
@@ -39,7 +39,7 @@ export function AboutPage() {
       title: m.about_commitment_title(),
       paragraphs: [m.about_commitment()],
       quote: m.about_quote(),
-      color: 'bg-gradient-to-br from-[#174a8b] to-[#3985ce]',
+      color: 'bg-gradient-to-br from-[#145c91] to-[#278fbd]',
     },
   ];
 
