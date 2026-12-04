@@ -39,14 +39,14 @@ export function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={localizeHref('/games')}
+                href={localizeHref('/#projects')}
                 className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] px-5 py-3 text-xs font-semibold transition"
               >
                 {m.home_hero_primary()}
                 <ArrowRight size={17} aria-hidden="true" />
               </a>
               <a
-                href={localizeHref('/sobre')}
+                href={localizeHref('/about')}
                 className="border-line text-ink hover:border-blue hover:text-ink inline-flex min-h-[46px] items-center gap-3 rounded-[.6rem] border px-4 py-3 text-xs font-medium transition"
               >
                 {m.home_hero_about()}
@@ -94,7 +94,10 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
+      <section
+        id="projects"
+        className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8"
+      >
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-blue font-mono text-[10px] tracking-[.28em]">
@@ -130,7 +133,7 @@ export function HomePage() {
         after={m.home_studio_title_after()}
         copy={m.home_studio_copy()}
         link={{
-          href: localizeHref('/sobre'),
+          href: localizeHref('/about'),
           text: m.home_studio_link(),
         }}
       />

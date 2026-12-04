@@ -1,6 +1,6 @@
 # Infinity Projects Studio Entertainment
 
-Website for Infinity Projects Studio Entertainment, featuring the studio, its games, and contact information in Portuguese and English.
+Website for Infinity Projects Studio Entertainment, featuring the studio, its projects, and contact information in Portuguese and English.
 
 ## Stack
 
@@ -21,7 +21,7 @@ pnpm dev
 ## Pages
 
 - `/` — studio homepage (Portuguese default)
-- `/games` — games
+- `/#projects` — games and projects section on the homepage
 - `/sobre` — about the studio
 - `/contato` — contact
 - `/en/...` — English versions

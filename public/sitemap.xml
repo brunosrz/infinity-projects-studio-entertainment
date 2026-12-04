@@ -7,12 +7,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/" />
   </url>
   <url>
-    <loc>https://infinity.brunosrz.com/games</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/games" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/games" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/games" />
-  </url>
-  <url>
     <loc>https://infinity.brunosrz.com/about</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/about" />

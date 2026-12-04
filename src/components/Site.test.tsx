@@ -38,6 +38,15 @@ describe('site header', () => {
     );
   });
 
+  it('links to the homepage projects section instead of a separate games page', () => {
+    render(<SiteHeader active="home" />);
+
+    expect(
+      screen.getByRole('link', { name: m.nav_projects() }),
+    ).toHaveAttribute('href', '/#projects');
+    expect(document.querySelector('a[href="/games"]')).toBeNull();
+  });
+
   it('reuses the original three-line wordmark in the footer', () => {
     const { container } = render(<SiteFooter />);
     const wordmark = container.querySelector('.brand-wordmark');
@@ -118,6 +127,7 @@ describe('home hero actions', () => {
     });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
+    expect(primary).toHaveAttribute('href', '/#projects');
     expect(secondary).toHaveClass('rounded-[.6rem]');
   });
 
@@ -164,6 +174,22 @@ describe('home hero actions', () => {
 
     expect(hero).toHaveClass('py-12');
     expect(projects).toHaveClass('py-12');
+  });
+});
+
+describe('studio social links', () => {
+  it('provides direct Instagram and WhatsApp links on the contact card', () => {
+    render(<ContactEmailCard />);
+
+    expect(
+      screen.getByRole('link', { name: m.social_instagram() }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/infinityprojectsstudio/',
+    );
+    expect(
+      screen.getByRole('link', { name: m.social_whatsapp() }),
+    ).toHaveAttribute('href', 'https://wa.me/5522988154291');
   });
 });
 

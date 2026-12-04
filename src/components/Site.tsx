@@ -6,6 +6,7 @@ import {
   Mail,
   Menu,
   MoveUpRight,
+  MessageCircle,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -14,12 +15,31 @@ import { getLocale, localizeHref } from '../paraglide/runtime.js';
 
 const paths = {
   home: '/',
-  games: '/games',
   about: '/about',
   contact: '/contact',
 };
 
 type PageKey = keyof typeof paths;
+
+function InstagramMark({ size = 15 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export function BrandWordmark({ compact = false }: { compact?: boolean }) {
   return (
@@ -41,11 +61,22 @@ export function SiteHeader({ active }: { active: PageKey }) {
   const otherLocale = locale === 'pt' ? 'en' : 'pt';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
-  const navItems: { key: Exclude<PageKey, 'contact'>; label: string }[] = [
-    { key: 'home', label: m.nav_home() },
-    { key: 'games', label: m.nav_games() },
-    { key: 'about', label: m.nav_about() },
-  ];
+  const navItems: { id: string; key: PageKey; label: string; href: string }[] =
+    [
+      { id: 'home', key: 'home', label: m.nav_home(), href: localizeHref('/') },
+      {
+        id: 'projects',
+        key: 'home',
+        label: m.nav_projects(),
+        href: localizeHref('/#projects'),
+      },
+      {
+        id: 'about',
+        key: 'about',
+        label: m.nav_about(),
+        href: localizeHref(paths.about),
+      },
+    ];
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -77,9 +108,13 @@ export function SiteHeader({ active }: { active: PageKey }) {
         >
           {navItems.map((item) => (
             <a
-              key={item.key}
-              href={localizeHref(paths[item.key])}
-              aria-current={active === item.key ? 'page' : undefined}
+              key={item.id}
+              href={item.href}
+              aria-current={
+                active === item.key && item.id !== 'projects'
+                  ? 'page'
+                  : undefined
+              }
               className={`hover:text-ink rounded-[.55rem] px-3 py-2 text-xs font-medium transition-colors ${active === item.key ? 'text-ink' : 'text-muted'}`}
             >
               {item.label}
@@ -131,8 +166,8 @@ export function SiteHeader({ active }: { active: PageKey }) {
       >
         {navItems.map((item) => (
           <a
-            key={item.key}
-            href={localizeHref(paths[item.key])}
+            key={item.id}
+            href={item.href}
             onClick={() => setMenuOpen(false)}
             className={`flex min-h-11 items-center rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-ink' : 'text-muted'}`}
           >
@@ -160,7 +195,25 @@ export function SiteFooter() {
           <BrandWordmark compact />
         </a>
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>
-        <div className="text-subtle flex items-center gap-4 text-xs">
+        <div className="text-subtle flex flex-wrap items-center gap-4 text-xs">
+          <a
+            href="https://www.instagram.com/infinityprojectsstudio/"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-blue inline-flex items-center gap-2 transition-colors"
+          >
+            <InstagramMark />
+            {m.social_instagram()}
+          </a>
+          <a
+            href="https://wa.me/5522988154291"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-blue inline-flex items-center gap-2 transition-colors"
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            {m.social_whatsapp()}
+          </a>
           <span>{m.footer_copyright()}</span>
         </div>
       </div>
@@ -372,6 +425,24 @@ export function ContactEmailCard() {
           className="border-line text-muted hover:border-blue hover:text-blue rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
         >
           {m.contact_open_gmail()}
+        </a>
+        <a
+          href="https://www.instagram.com/infinityprojectsstudio/"
+          target="_blank"
+          rel="noreferrer"
+          className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+        >
+          <InstagramMark size={14} />
+          {m.social_instagram()}
+        </a>
+        <a
+          href="https://wa.me/5522988154291"
+          target="_blank"
+          rel="noreferrer"
+          className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+        >
+          <MessageCircle size={14} aria-hidden="true" />
+          {m.social_whatsapp()}
         </a>
       </div>
       <p className="text-subtle mt-5 text-xs">{m.contact_note()}</p>
