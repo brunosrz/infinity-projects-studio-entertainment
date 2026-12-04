@@ -85,27 +85,31 @@ export function SiteHeader({ active }: { active: PageKey }) {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-label={menuOpen ? m.nav_close_menu() : m.nav_open_menu()}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             className="border-line text-muted grid size-10 place-items-center rounded-full border md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
-      {menuOpen && (
-        <nav className="border-line bg-surface absolute inset-x-0 top-full grid gap-1 border-b px-5 py-4 md:hidden">
-          {navItems.map((item) => (
-            <a
-              key={item.key}
-              href={localizeHref(paths[item.key])}
-              onClick={() => setMenuOpen(false)}
-              className={`rounded-lg px-4 py-3 text-sm tracking-widest ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <nav
+        id="mobile-navigation"
+        hidden={!menuOpen}
+        className="border-line bg-surface absolute inset-x-0 top-full grid gap-1 border-b px-5 py-4 md:hidden"
+      >
+        {navItems.map((item) => (
+          <a
+            key={item.key}
+            href={localizeHref(paths[item.key])}
+            onClick={() => setMenuOpen(false)}
+            className={`rounded-lg px-4 py-3 text-sm tracking-widest ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }

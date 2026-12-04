@@ -15,7 +15,7 @@ export const Route = createFileRoute('/')({
   component: HomePage,
 });
 
-function HomePage() {
+export function HomePage() {
   return (
     <SiteLayout active="home">
       <section className="relative isolate flex min-h-[calc(100svh-84px)] items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12">

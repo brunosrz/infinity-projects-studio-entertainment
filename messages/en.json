@@ -97,9 +97,11 @@
   "language_label_pt": "PT",
   "language_switch_aria": "Change language from {current} to {target}",
   "nav_about": "About",
+  "nav_close_menu": "Close navigation",
   "nav_contact": "Contact",
   "nav_games": "Games",
   "nav_home": "Home",
+  "nav_open_menu": "Open navigation",
   "site_logo_aria": "Infinity Projects Studio Entertainment — home",
   "skip_link": "Skip to main content",
   "social_image_alt": "Infinity Projects Studio Entertainment — games and interactive experiences."

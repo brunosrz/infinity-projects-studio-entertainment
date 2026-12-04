@@ -37,6 +37,8 @@ jobs:
         run: pnpm check
       - name: Lint
         run: pnpm lint
+      - name: React and accessibility tests
+        run: pnpm test
       - name: Typecheck
         run: pnpm typecheck
       - name: Build

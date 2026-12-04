@@ -34,5 +34,6 @@ pnpm i18n:check
 pnpm check
 pnpm typecheck
 pnpm lint
+pnpm test
 pnpm build
 ```

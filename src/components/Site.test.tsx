@@ -1,0 +1,123 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import axe from 'axe-core';
+import { describe, expect, it } from 'vitest';
+import { m } from '../paraglide/messages.js';
+import { HomePage } from '../routes/index';
+import { ContactEmailCard, SiteHeader, SiteLayout } from './Site';
+
+describe('site header', () => {
+  it('provides the PT / EN switch and preserves the current route', () => {
+    window.history.replaceState({}, '', '/contact');
+    render(<SiteHeader active="contact" />);
+
+    const languageLink = screen.getByRole('link', {
+      name: /mudar idioma|change language/i,
+    });
+    expect(languageLink).toHaveTextContent('PT/EN');
+    expect(languageLink).toHaveAttribute('href', '/en/contact');
+  });
+
+  it('announces whether the mobile navigation is expanded', async () => {
+    const user = userEvent.setup();
+    render(<SiteHeader active="home" />);
+    const toggle = screen.getByRole('button', { name: m.nav_open_menu() });
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    const navigationId = toggle.getAttribute('aria-controls');
+    expect(navigationId).toBeTruthy();
+    expect(document.getElementById(navigationId!)).toHaveAttribute('hidden');
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(document.getElementById(navigationId!)).not.toHaveAttribute(
+      'hidden',
+    );
+    expect(
+      screen.getByRole('button', { name: m.nav_close_menu() }),
+    ).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('has no axe accessibility violations in the shared page shell', async () => {
+    const { container } = render(
+      <SiteLayout active="home">
+        <h1>Studio</h1>
+      </SiteLayout>,
+    );
+    // jsdom cannot resolve Tailwind styles; contrast is measured against the CSS tokens separately.
+    const results = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+
+    expect(results.violations).toEqual([]);
+  });
+});
+
+describe('home hero actions', () => {
+  it('uses the accessible primary blue and rounded button shape', () => {
+    render(<HomePage />);
+    const primary = screen.getByRole('link', {
+      name: m.home_hero_primary(),
+    });
+    const secondary = screen.getByRole('link', {
+      name: m.home_hero_about(),
+    });
+
+    expect(primary).toHaveClass(
+      'bg-action-blue',
+      'text-white',
+      'rounded-[10px]',
+    );
+    expect(secondary).toHaveClass('rounded-[10px]');
+  });
+});
+
+describe('contact actions', () => {
+  it('renders readable, rounded primary and secondary contact links', () => {
+    render(<ContactEmailCard />);
+
+    const primary = screen.getByRole('link', { name: m.contact_send_email() });
+    const secondary = screen.getByRole('link', {
+      name: m.contact_open_gmail(),
+    });
+
+    expect(primary).toHaveClass(
+      'bg-action-blue',
+      'text-white',
+      'rounded-[10px]',
+    );
+    expect(primary).toHaveAttribute('href', expect.stringContaining('mailto:'));
+    expect(secondary).toHaveClass('rounded-[10px]');
+    expect(secondary).toHaveAttribute('target', '_blank');
+  });
+
+  it('exposes an accessible name for the email address link', () => {
+    render(<ContactEmailCard />);
+    const emailLinks = screen.getAllByRole('link', {
+      name: m.contact_email(),
+    });
+
+    expect(emailLinks).toHaveLength(1);
+    expect(emailLinks[0]).toHaveAttribute(
+      'href',
+      expect.stringContaining('mailto:'),
+    );
+  });
+
+  it('has no axe accessibility violations in its contact card', async () => {
+    const { container } = render(
+      <main>
+        <h1>{m.contact_card_title()}</h1>
+        <h2>{m.contact_info_title_before()}</h2>
+        <ContactEmailCard />
+      </main>,
+    );
+    // jsdom cannot resolve Tailwind styles; contrast is measured against the CSS tokens separately.
+    const results = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+
+    expect(results.violations).toEqual([]);
+  });
+});
