@@ -1,5 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { m } from '../../paraglide/messages.js';
+import { localizeHref } from '../../paraglide/runtime.js';
+import { sitePaths } from './site-config';
 
 export function GameCard({
   game,
@@ -18,9 +20,13 @@ export function GameCard({
       ? '/images/leave-this-place-screenshot.png'
       : '/images/tank-title-screen.png';
   return (
-    <article
+    <a
+      href={localizeHref(
+        game === 'leave' ? sitePaths.leaveGame : sitePaths.tankGame,
+      )}
       id={game === 'leave' ? 'leave-this-place' : 'tank'}
-      className="group border-line bg-surface hover:border-blue/50 from-card to-page overflow-hidden rounded-[.95rem] border bg-gradient-to-br transition duration-500 hover:-translate-y-1"
+      className="group border-line bg-surface hover:border-blue/50 from-card to-page block overflow-hidden rounded-[.95rem] border bg-gradient-to-br transition duration-500 hover:-translate-y-1"
+      aria-label={`${title} — ${m.game_link_details()}`}
     >
       <div className="bg-surface-raised relative aspect-[1.78] overflow-hidden">
         <img
@@ -51,6 +57,6 @@ export function GameCard({
           {description}
         </p>
       </div>
-    </article>
+    </a>
   );
 }

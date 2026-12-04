@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { m } from '../paraglide/messages.js';
 import { PageHero, SiteLayout } from '../components/Site.js';
+import { AboutHeroVisual } from '../components/site/AboutHeroVisual';
 import { getPageMeta } from '../utils/page-meta.js';
 
 export const Route = createFileRoute('/about')({
@@ -49,6 +50,7 @@ export function AboutPage() {
         before={m.about_title_before()}
         after={m.about_title_after()}
         copy={m.about_intro()}
+        visual={<AboutHeroVisual />}
       />
       <div>
         {sections.map(

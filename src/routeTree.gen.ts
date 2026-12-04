@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as JogosLeave_this_placeRouteImport } from './routes/jogos/leave_this_place'
+import { Route as JogosTankRouteImport } from './routes/jogos/tank'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,60 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JogosLeave_this_placeRoute = JogosLeave_this_placeRouteImport.update({
+  id: '/jogos/leave_this_place',
+  path: '/jogos/leave_this_place',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JogosTankRoute = JogosTankRouteImport.update({
+  id: '/jogos/tank',
+  path: '/jogos/tank',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/jogos/leave_this_place': typeof JogosLeave_this_placeRoute
+  '/jogos/tank': typeof JogosTankRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/jogos/leave_this_place': typeof JogosLeave_this_placeRoute
+  '/jogos/tank': typeof JogosTankRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/jogos/leave_this_place': typeof JogosLeave_this_placeRoute
+  '/jogos/tank': typeof JogosTankRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact'
+  fullPaths:
+    '/' | '/about' | '/contact' | '/jogos/leave_this_place' | '/jogos/tank'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact'
-  id: '__root__' | '/' | '/about' | '/contact'
+  to: '/' | '/about' | '/contact' | '/jogos/leave_this_place' | '/jogos/tank'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/jogos/leave_this_place'
+    | '/jogos/tank'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  JogosLeave_this_placeRoute: typeof JogosLeave_this_placeRoute
+  JogosTankRoute: typeof JogosTankRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +109,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jogos/leave_this_place': {
+      id: '/jogos/leave_this_place'
+      path: '/jogos/leave_this_place'
+      fullPath: '/jogos/leave_this_place'
+      preLoaderRoute: typeof JogosLeave_this_placeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jogos/tank': {
+      id: '/jogos/tank'
+      path: '/jogos/tank'
+      fullPath: '/jogos/tank'
+      preLoaderRoute: typeof JogosTankRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +130,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  JogosLeave_this_placeRoute: JogosLeave_this_placeRoute,
+  JogosTankRoute: JogosTankRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

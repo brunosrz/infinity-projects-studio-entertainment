@@ -5,7 +5,13 @@ import { PageHero } from './PageHero';
 describe('PageHero', () => {
   it('keeps a minimum height of 540px and 48px vertical padding', () => {
     const { container } = render(
-      <PageHero label="STUDIO" before="Build" after="worlds" copy="Intro" />,
+      <PageHero
+        label="STUDIO"
+        before="Build"
+        after="worlds"
+        copy="Intro"
+        visual={<span aria-hidden="true" />}
+      />,
     );
     const hero = container.querySelector('section');
 

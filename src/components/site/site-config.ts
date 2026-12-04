@@ -2,6 +2,8 @@ export const sitePaths = {
   home: '/',
   about: '/about',
   contact: '/contact',
+  leaveGame: '/jogos/leave_this_place',
+  tankGame: '/jogos/tank',
 } as const;
 
 export type SitePageKey = keyof typeof sitePaths;
