@@ -201,6 +201,7 @@ describe('studio social links', () => {
 
     rerender(<ContactHero />);
     expect(container.querySelector('section')).toHaveClass('min-h-[540px]');
+    expect(screen.queryByText(m.contact_card_label())).toBeNull();
     expect(
       screen.getByRole('link', { name: m.contact_open_whatsapp() }),
     ).toHaveAttribute('href', 'https://wa.me/5522988154291');
@@ -284,6 +285,17 @@ describe('contact actions', () => {
     expect(emailLinks[0]).toHaveAttribute(
       'href',
       expect.stringContaining('mailto:'),
+    );
+  });
+
+  it('places the circular corner detail on the contact channel card', () => {
+    const { container } = render(<ContactEmailCard />);
+
+    expect(container.querySelector('[aria-hidden="true"]')).toHaveClass(
+      'absolute',
+      '-top-16',
+      '-right-16',
+      'rounded-full',
     );
   });
 
