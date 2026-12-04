@@ -1,10 +1,6 @@
-import {
-  ArrowUpRight,
-  Crosshair,
-  ExternalLink,
-  ShieldAlert,
-} from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { m } from '../../paraglide/messages.js';
+import { getLocale } from '../../paraglide/runtime.js';
 import { PageHero } from './PageHero';
 import { SiteLayout } from './SiteLayout';
 import { StudioBanner } from './StudioBanner';
@@ -13,72 +9,18 @@ type GameDetailPageProps = { game: 'leave' | 'tank' };
 
 function GameHeroVisual({ game }: GameDetailPageProps) {
   const leave = game === 'leave';
-  const image = leave
-    ? '/images/leave-this-place-screenshot.png'
-    : '/images/tank-title-screen.png';
+  const locale = getLocale();
+  const artwork = leave ? 'leave-this-place' : 'tank';
+  const image = `/game-art/${artwork}-${locale}.svg`;
 
   return (
-    <div
-      role="img"
-      aria-label={leave ? m.game_leave_image_alt() : m.game_tank_image_alt()}
-      className={`relative mx-auto flex aspect-[1.12] w-full max-w-[500px] items-center justify-center ${leave ? 'rotate-[-1deg]' : ''}`}
-    >
-      <div
-        aria-hidden="true"
-        className="border-blue/15 absolute inset-[6%] rounded-full border"
-      />
-      <div
-        aria-hidden="true"
-        className="border-blue/10 absolute inset-[18%] rounded-full border border-dashed"
-      />
-      <div
-        className={`bg-surface border-line relative z-10 w-[88%] overflow-hidden rounded-2xl border p-2 shadow-2xl shadow-black/40 sm:p-3 ${leave ? 'rotate-[2deg]' : 'rotate-[-2deg]'}`}
-      >
-        <div className="bg-page relative overflow-hidden rounded-xl">
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            className={`aspect-[1.62] w-full ${leave ? 'object-contain' : 'object-cover'}`}
-          />
-          <div className="from-page/90 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-4 pt-10 pb-4">
-            <span className="font-mono text-[8px] tracking-[.25em] text-white/70 sm:text-[9px]">
-              {leave
-                ? m.game_leave_visual_caption()
-                : m.game_tank_visual_caption()}
-            </span>
-            <div className="mt-2 flex items-center justify-between">
-              <span className="font-display text-xl font-semibold text-white sm:text-2xl">
-                {leave ? m.game_title_leave() : m.game_title_tank()}
-              </span>
-              {leave ? (
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="text-blue"
-                  size={19}
-                />
-              ) : (
-                <Crosshair aria-hidden="true" className="text-blue" size={19} />
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-      {leave ? (
-        <div className="bg-surface border-line absolute right-[1%] bottom-[7%] rounded-xl border px-3 py-2 shadow-xl sm:px-4 sm:py-3">
-          <span className="font-mono text-[8px] tracking-[.2em] text-[#00c9ff]">
-            {m.game_leave_tag_two()}
-          </span>
-        </div>
-      ) : (
-        <div className="bg-surface border-line absolute top-[7%] right-[1%] flex items-center gap-2 rounded-xl border px-3 py-2 shadow-xl sm:px-4 sm:py-3">
-          <ShieldAlert aria-hidden="true" className="text-blue size-4" />
-          <span className="font-mono text-[8px] tracking-[.16em] text-white/75">
-            {m.game_tank_tag_three()}
-          </span>
-        </div>
-      )}
-    </div>
+    <img
+      src={image}
+      alt={leave ? m.game_leave_image_alt() : m.game_tank_image_alt()}
+      className="relative mx-auto aspect-[1.40625] w-full max-w-[520px] drop-shadow-[0_24px_48px_rgba(0,0,0,.42)]"
+      width="900"
+      height="640"
+    />
   );
 }
 
@@ -111,7 +53,13 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           {leave && (
             <>
               <p className="text-muted mt-5 max-w-3xl text-sm leading-7 sm:text-base sm:leading-8">
-                {m.game_leave_about_body()}
+                {m.game_leave_about_body_one()}
+              </p>
+              <p className="text-muted mt-4 max-w-3xl text-sm leading-7 sm:text-base sm:leading-8">
+                {m.game_leave_about_body_two()}
+              </p>
+              <p className="text-muted mt-4 max-w-3xl text-sm leading-7 sm:text-base sm:leading-8">
+                {m.game_leave_about_body_three()}
               </p>
               <p className="font-display text-blue mt-6 text-xl font-semibold sm:text-2xl">
                 {m.game_leave_about_question()}
@@ -157,15 +105,20 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
               ))}
             </div>
             {leave && (
-              <a
-                href="https://infinity-projects-studio.itch.io/leave-this-place/purchase"
-                target="_blank"
-                rel="noreferrer"
-                className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[.6rem] px-4 py-3 text-[10px] font-semibold tracking-[.12em] transition"
-              >
-                {m.game_leave_purchase_cta()}
-                <ExternalLink aria-hidden="true" size={14} />
-              </a>
+              <div className="space-y-3">
+                <a
+                  href="https://infinity-projects-studio.itch.io/leave-this-place/purchase"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-blue hover:bg-blue-hover text-page inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[.6rem] px-4 py-3 text-[10px] font-semibold tracking-[.12em] transition"
+                >
+                  {m.game_leave_purchase_cta()}
+                  <ExternalLink aria-hidden="true" size={14} />
+                </a>
+                <p className="text-muted text-center text-xs">
+                  {m.game_leave_purchase_note()}
+                </p>
+              </div>
             )}
           </div>
         </aside>
@@ -184,7 +137,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           leave
             ? {
                 href: 'https://infinity-projects-studio.itch.io/leave-this-place/purchase',
-                text: m.game_leave_purchase_cta(),
+                text: m.game_leave_bottom_cta(),
               }
             : undefined
         }

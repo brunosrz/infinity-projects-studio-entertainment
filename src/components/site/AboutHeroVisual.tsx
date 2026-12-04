@@ -1,6 +1,8 @@
 import { m } from '../../paraglide/messages.js';
+import { getLocale } from '../../paraglide/runtime.js';
 
 export function AboutHeroVisual() {
+  const locale = getLocale();
   return (
     <div
       role="img"
@@ -16,40 +18,20 @@ export function AboutHeroVisual() {
         className="border-blue/10 absolute inset-[19%] rounded-full border border-dashed"
       />
       <div className="bg-surface border-line absolute top-[10%] right-[2%] w-[76%] rotate-[5deg] overflow-hidden rounded-2xl border p-2 shadow-2xl shadow-black/40 sm:p-3">
-        <div className="bg-page relative overflow-hidden rounded-xl">
-          <img
-            src="/images/tank-title-screen.png"
-            alt=""
-            aria-hidden="true"
-            className="aspect-[1.6] w-full object-cover"
-          />
-          <div className="from-page/80 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-3 pt-8 pb-3 sm:px-4 sm:pb-4">
-            <span className="font-mono text-[8px] tracking-[.22em] text-white/65 sm:text-[9px]">
-              {m.game_number_label()} // 02
-            </span>
-            <p className="font-display mt-1 text-xl font-semibold text-white sm:text-2xl">
-              {m.game_title_tank()}
-            </p>
-          </div>
-        </div>
+        <img
+          src={`/game-art/tank-${locale}.svg`}
+          alt=""
+          aria-hidden="true"
+          className="block w-full rounded-xl"
+        />
       </div>
       <div className="bg-surface border-line absolute bottom-[11%] left-[1%] w-[62%] -rotate-[7deg] overflow-hidden rounded-2xl border p-2 shadow-2xl shadow-black/50 sm:p-3">
-        <div className="bg-page relative overflow-hidden rounded-xl">
-          <img
-            src="/images/leave-this-place-screenshot.png"
-            alt=""
-            aria-hidden="true"
-            className="aspect-[1.75] w-full object-contain"
-          />
-          <div className="from-page/90 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-3 pt-7 pb-2.5 sm:px-4 sm:pb-3">
-            <span className="font-mono text-[7px] tracking-[.2em] text-white/65 sm:text-[8px]">
-              {m.game_number_label()} // 01
-            </span>
-            <p className="font-display mt-1 text-base font-semibold text-white sm:text-xl">
-              {m.game_title_leave()}
-            </p>
-          </div>
-        </div>
+        <img
+          src={`/game-art/leave-this-place-${locale}.svg`}
+          alt=""
+          aria-hidden="true"
+          className="block w-full rounded-xl"
+        />
       </div>
       <div
         aria-hidden="true"

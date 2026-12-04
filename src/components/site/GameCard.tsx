@@ -17,7 +17,7 @@ export function GameCard({
   const title = game === 'leave' ? m.game_title_leave() : m.game_title_tank();
   const image =
     game === 'leave'
-      ? '/images/leave-this-place-screenshot.png'
+      ? '/images/leave-this-place-original.jpg'
       : '/images/tank-title-screen.png';
   return (
     <a

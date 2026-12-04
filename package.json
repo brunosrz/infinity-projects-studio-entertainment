@@ -19,6 +19,7 @@
     "check": "prettier --check .",
     "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations",
     "seo:assets": "python utils/generate_seo_assets.py",
+    "art:games": "python utils/generate_game_art.py",
     "i18n:sort": "python utils/i18n.py --write",
     "i18n:check": "python utils/i18n.py --check"
   },
