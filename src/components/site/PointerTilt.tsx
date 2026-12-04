@@ -9,7 +9,7 @@ import {
 import { useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 
-const maximumTilt = 3;
+const maximumTilt = 6;
 
 export function PointerTilt({
   children,
