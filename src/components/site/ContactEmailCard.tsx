@@ -62,6 +62,15 @@ export function ContactEmailCard() {
             {m.social_instagram()}
           </a>
           <a
+            href={siteItchUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+          >
+            <BrandIcon name="itchio" size={14} />
+            {m.social_itch()}
+          </a>
+          <a
             href={siteWhatsappUrl}
             target="_blank"
             rel="noreferrer"
@@ -78,15 +87,6 @@ export function ContactEmailCard() {
           >
             <BrandIcon name="youtube" size={14} />
             {m.social_youtube()}
-          </a>
-          <a
-            href={siteItchUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
-          >
-            <BrandIcon name="itchio" size={14} />
-            {m.social_itch()}
           </a>
         </div>
         <p className="text-subtle mt-4 text-xs">{m.contact_note()}</p>

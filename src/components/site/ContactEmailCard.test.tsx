@@ -30,6 +30,16 @@ describe('ContactEmailCard', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('places itch.io immediately after Instagram in the action order', () => {
+    render(<ContactEmailCard />);
+    const actions = screen.getAllByRole('link');
+    const instagramIndex = actions.findIndex(
+      (link) => link.textContent?.trim() === m.social_instagram(),
+    );
+
+    expect(actions[instagramIndex + 1]).toHaveTextContent(m.social_itch());
+  });
+
   it('renders readable actions and copyable contact details', () => {
     const { container } = render(<ContactEmailCard />);
     const primary = screen.getByRole('link', { name: m.contact_email_cta() });
