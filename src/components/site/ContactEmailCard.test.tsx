@@ -37,9 +37,11 @@ describe('ContactEmailCard', () => {
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
     expect(primary).toHaveClass('inline-flex', 'items-center', 'gap-2');
+    expect(primary).toHaveClass('px-3.5', 'py-3');
     expect(primary.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     expect(primary).toHaveAttribute('href', expect.stringContaining('mailto:'));
     expect(whatsapp).toHaveClass('rounded-[.6rem]');
+    expect(whatsapp).toHaveClass('px-3.5', 'py-3');
     expect(whatsapp).toHaveAttribute('href', 'https://wa.me/5522988154291');
     expect(
       screen.queryByRole('link', { name: /abrir no gmail|open gmail/i }),

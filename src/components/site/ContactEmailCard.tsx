@@ -47,7 +47,7 @@ export function ContactEmailCard() {
         <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
-            className="bg-blue hover:bg-blue-hover text-page inline-flex items-center gap-2 rounded-[.6rem] px-4 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="bg-blue hover:bg-blue-hover text-page inline-flex items-center gap-2 rounded-[.6rem] px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
             <Mail size={14} aria-hidden="true" />
             {m.contact_email_cta()}
@@ -56,7 +56,7 @@ export function ContactEmailCard() {
             href={siteInstagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
             <BrandIcon name="instagram" size={14} />
             {m.social_instagram()}
@@ -65,7 +65,7 @@ export function ContactEmailCard() {
             href={siteWhatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
             <BrandIcon name="whatsapp" size={14} />
             {m.social_whatsapp()}
@@ -74,7 +74,7 @@ export function ContactEmailCard() {
             href={siteYoutubeUrl}
             target="_blank"
             rel="noreferrer"
-            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
             <BrandIcon name="youtube" size={14} />
             {m.social_youtube()}
@@ -83,7 +83,7 @@ export function ContactEmailCard() {
             href={siteItchUrl}
             target="_blank"
             rel="noreferrer"
-            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="border-line text-muted hover:border-blue hover:text-blue inline-flex items-center gap-2 rounded-[.6rem] border px-3.5 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
             <BrandIcon name="itchio" size={14} />
             {m.social_itch()}
