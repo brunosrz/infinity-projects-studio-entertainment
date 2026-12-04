@@ -1,22 +1,22 @@
-# Roadmap do site
+# Direção do projeto
 
-Este roadmap reúne os compromissos que Bruno mencionou no grupo **Desenvolvedores de Jogos** em 3 de dezembro de 2026. Não há prazos definidos; a ordem abaixo organiza o que foi prometido e o que ainda precisa de detalhamento.
+Este documento registra o escopo conhecido do site e a direção de trabalho compartilhada pelo usuário. Não atribui datas nem compromissos de entrega que não foram definidos.
 
-## Feito
+## Escopo atual
 
-- [x] Publicar uma primeira versão do site, inicialmente apresentando a administração.
+- Site bilíngue da Infinity Projects Studio Entertainment, com português como idioma principal.
+- Páginas do estúdio, contato e dos jogos Leave This Place e Tank.
+- Identidade visual construída a partir do site original do estúdio, preservando sua fonte, marca e conteúdo.
+- SEO localizado, cartões sociais em SVG e links para os canais oficiais usados pelo estúdio.
+- Componentes e testes organizados por responsabilidade.
 
-## Próximos passos
+## Direção de design registrada
 
-- [ ] **Publicar projetos e conteúdos dos membros.** Enquanto não houver uma ferramenta de publicação, os membros podem enviar o material ao Bruno para publicação manual.
-- [ ] **Criar um blog da comunidade**, com espaço para posts sobre os projetos e assuntos dos membros.
-- [ ] **Criar um painel de publicação (CMS)** para que os membros possam preparar e gerenciar as próprias publicações.
-- [ ] **Montar um compilado de conteúdo da comunidade.** O formato e o escopo ainda precisam ser definidos.
+- Prosseguir com o realinhamento visual tendo o site brunosrz como referência de layout, sem copiar conteúdo ou componentes que não pertençam à Infinity Projects.
+- Manter a identidade original do estúdio e preparar a base para uma etapa posterior de refinamento no Figma.
+- Manter heros distintos e conteúdo próprio para as páginas de jogos; usar arte original dos jogos, não capturas do site de referência.
+- Preservar a legibilidade, o idioma correto, o comportamento responsivo e os critérios de espaçamento documentados em `AGENTS.md`.
 
-## Contexto
+## Próximas decisões
 
-A comunidade compartilha ajuda, tutoriais, consultoria e divulgação, mas cada desenvolvedor trabalha nos próprios projetos. O site deve dar espaço para essas iniciativas individuais.
-
-## Origem
-
-Os itens de publicação manual, projetos dos membros, blog, painel e compilado foram mencionados por Bruno na conversa do grupo em 3 de dezembro de 2026. As funcionalidades ainda não têm prazo anunciado.
+O usuário indicou que pretende continuar o refinamento visual no Figma. O escopo, as telas e os prazos dessa etapa ainda não foram definidos neste repositório.

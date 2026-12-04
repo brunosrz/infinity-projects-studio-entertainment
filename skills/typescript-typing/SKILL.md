@@ -1,22 +1,25 @@
-# Tipagem TypeScript na Vectora
+# Tipagem TypeScript
 
 ## Quando usar
 
-Use estas regras em componentes, hooks, stores, APIs, testes e código Electron TypeScript.
+Use ao alterar componentes, rotas, utilitários, configurações, testes ou contratos TypeScript.
 
 ## Regras do projeto
 
-- Preserve `strict: true` nos tsconfig existentes. Não trate opções como `noUncheckedIndexedAccess` ou `exactOptionalPropertyTypes` como habilitadas sem conferir o arquivo de configuração aplicável.
-- Prefira tipos inferidos quando a expressão já define o contrato com clareza; declare tipos explícitos nas fronteiras públicas, nos contratos compartilhados e quando ajudam a tornar um estado ambíguo impossível.
-- Reutilize `frontend/lib/contracts/index.ts` para contratos canônicos exportados pelo backend. Esse arquivo é gerado: não o edite manualmente. Atualize a fonte em `backend/contracts/` e rode `uv run python -m backend.contracts export` quando o contrato mudar.
-- Use `frontend/lib/types/` para tipos próprios da interface e das integrações do frontend. Não duplique tipos canônicos da API nessa pasta.
-- Para respostas HTTP, JSON, IPC, armazenamento local e outras entradas externas, não confie apenas numa interface TypeScript. Valide na fronteira com os schemas e validadores já adotados (incluindo Zod quando fizer parte do fluxo) e só então converta para o tipo interno.
-- Prefira `unknown` a `any` em dados sem forma conhecida; faça narrowing por validação, guards ou discriminadores antes de acessar propriedades. Evite assertions `as` e non-null assertions; quando uma integração tipada exigir uma assertion, restrinja-a ao adaptador de fronteira e explique a invariante verificável.
-- Modele estados assíncronos e resultados com unions discriminadas, seguindo os tipos existentes em `frontend/lib/types/async-state.ts`. Evite combinações de booleanos e campos opcionais que permitam estados contraditórios.
-- Use `readonly` quando a API deve impedir mutação e `satisfies` para conferir objetos de configuração sem perder inferência. Prefira tipos de domínio a `Record<string, unknown>` amplo quando o formato é conhecido.
-- Em `switch` de union, trate todos os casos; preserve o comportamento explícito de `null`, `undefined` e propriedades opcionais.
-- Não use `@ts-ignore`, `@ts-expect-error` ou `@ts-nocheck` para calar erros. Se houver incompatibilidade de dependência ou gerador, corrija a causa ou isole o adaptador com explicação.
+- Leia `tsconfig.json` e os tipos vizinhos antes de assumir opções do compilador. `pnpm typecheck` compila Paraglide e roda `tsc --noEmit`.
+- O lint do projeto proíbe `any`; a regra de projeto também proíbe o tipo genérico `object`. Não introduza nenhum dos dois.
+- Prefira tipos de domínio e estruturas explícitas. Use `unknown` em fronteiras sem contrato e faça narrowing antes de acessar ou converter valores.
+- Use unions discriminadas para estados mutuamente exclusivos e `satisfies` para conferir objetos de configuração sem perder inferência.
+- Defina tipos explícitos para APIs públicas, props reutilizadas e dados externos; prefira inferência quando o tipo já estiver claro e local.
+- Não use `as` para ocultar incompatibilidade, nem `@ts-ignore`, `@ts-nocheck` ou não-null assertions sem uma invariante comprovável. Corrija o tipo na origem ou isole a conversão na fronteira apropriada.
+- Mantenha as mensagens tipadas geradas pelo Paraglide. Edite os arquivos de origem em `messages/`, nunca `src/paraglide/` manualmente.
+- Em testes React, tipifique helpers e fixtures com os tipos reais dos componentes; evite fixtures parciais com casts amplos.
 
 ## Verificação
 
-Rode `pnpm --dir frontend run typecheck` para o app web e `pnpm --dir frontend run electron:typecheck` para código Electron. Rode também os testes Vitest relevantes. Mudanças em contratos canônicos precisam passar por `uv run python -m backend.contracts check` e pela checagem TypeScript.
+```sh
+pnpm typecheck
+pnpm lint
+```
+
+Execute também os testes próximos ao código alterado com `pnpm test` ou o filtro apropriado do Vitest.

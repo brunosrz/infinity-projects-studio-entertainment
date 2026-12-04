@@ -1,11 +1,20 @@
-Descreva o que mudou e por quê.
+## O que mudou
 
-## Issue ou roadmap
+Descreva a mudança e sua motivação.
 
-Vincule a issue relacionada (`Closes #N` ou `Refs #N`) ou indique o item de [ROADMAP.md](../blob/main/ROADMAP.md), se houver.
+## Issue ou contexto
+
+Associe uma issue, se existir (`Closes #N` ou `Refs #N`), ou explique brevemente o contexto.
+
+## Verificação
+
+Liste os comandos executados e os resultados. Identifique checks que não foram executados.
 
 ## Checklist
 
-- [ ] O título segue Conventional Commits (por exemplo, `feat: adiciona página de projetos`).
-- [ ] Revisei a versão em português e em inglês, quando há texto de interface.
-- [ ] Executei as verificações relevantes listadas no README.
+- [ ] Mantive a marca e a identidade visual existentes.
+- [ ] Atualizei português e inglês quando alterei conteúdo localizado.
+- [ ] Mantive ou acrescentei testes individuais próximos ao código alterado, quando aplicável.
+- [ ] Revisei acessibilidade, responsividade e legibilidade, quando a alteração afeta a interface.
+- [ ] Não incluí segredos, builds nem arquivos gerados manualmente.
+- [ ] Executei os checks relevantes do README.

@@ -1,27 +1,28 @@
-# Testes TDD e regressão na Vectora
+# Testes React e regressão
 
 ## Quando usar
 
-Use ao corrigir defeitos, adicionar comportamento, alterar contratos ou refatorar lógica observável.
+Use ao corrigir bugs, adicionar comportamento ou refatorar código com resultados observáveis.
 
-## Ciclo de trabalho
+## Fluxo
 
-1. Identifique o contrato observável e os casos válidos, inválidos e de borda antes de mudar a implementação.
-2. Para bugs, escreva primeiro um teste que reproduza a falha. Para comportamento novo, cubra ao menos um caminho feliz e um caminho de erro relevante.
-3. Execute o teste novo e confirme que falha pela razão esperada; então implemente a menor mudança que o faça passar.
-4. Inclua regressões para invariantes afetadas, falhas de dependências e transições importantes de estado. Teste resultados observáveis, não detalhes de implementação desnecessários.
-5. Refatore com os testes verdes e rode os checks do escopo alterado. Não reduza assertions nem transforme falhas em skips para obter um resultado verde.
+1. Identifique o comportamento visível e seus casos de borda antes de mudar a implementação.
+2. Para bugs e recursos, escreva ou atualize o teste individual mais próximo do componente, rota ou utilitário afetado.
+3. Reproduza a falha quando isso for prático; implemente a menor mudança que satisfaça o contrato.
+4. Verifique comportamento observável, acessibilidade e transições relevantes; evite assertions sobre detalhes internos sem valor para o usuário.
+5. Rode testes focados e checks relevantes. Não esconda falhas removendo assertions, criando skips ou reduzindo cobertura sem motivo.
 
-## Padrões do repositório
+## Padrões do projeto
 
-- Python: `pytest`, fixtures tipadas e `uv run pytest <caminho-do-teste> -q`. O `pyproject.toml` exclui testes marcados como `live` da execução padrão; consulte o marcador antes de classificar um teste como executado.
-- TypeScript/React: Vitest e Testing Library conforme os testes próximos ao código; rode `pnpm --dir frontend exec vitest run <arquivo-ou-filtro>`.
-- Tipagem faz parte do teste: rode `uv run ty check backend tests` para Python e `pnpm --dir frontend run typecheck` e/ou `pnpm --dir frontend run electron:typecheck` para TypeScript.
-- Para `.github/workflows/`, cubra sucesso, falhas relevantes e efeitos colaterais com `tests/unit/test_workflow_sim.py` ou `tests/unit/test_release_workflow_simulation.py`; rode ambos conforme `CONTRIBUTING.md`.
-- Use mocks apenas nas fronteiras externas. Prefira cenários determinísticos; mantenha testes de integração reais quando o contrato depender da integração.
-- Não assuma uma meta universal de cobertura percentual: use os gates e a configuração existentes. Em código alterado, cubra branches de decisão e erros importantes; reporte cobertura somente quando medida.
-- Evite `skip`/`xfail`. Se um teste realmente depender de SO, serviço externo ou pré-requisito indisponível, siga as convenções existentes, explique a limitação e não conte o teste como validação aprovada.
+- Ferramentas: Vitest, Testing Library, `user-event`, `jest-dom` e axe-core.
+- Mantenha arquivos de teste individualizados próximos da implementação (`*.test.ts` ou `*.test.tsx`). Não crie `site.test.tsx` monolítico.
+- Prefira consultas acessíveis por role e nome, e valide texto nos dois idiomas quando houver comportamento localizado.
+- Em testes de navegação, cubra idioma ativo, rota atual e links de marca quando aplicável.
+- Para layout/visual, teste contratos semânticos e de comportamento; não acople testes a coordenadas frágeis de pixels.
+- Testes de legibilidade/acessibilidade devem verificar contraste ou axe quando apropriado e a existência de nomes acessíveis, foco e estados compreensíveis.
+- Use mocks somente nas fronteiras externas e mantenha casos determinísticos. Limpe timers, listeners e estado entre casos.
+- A suíte padrão é `pnpm test`; o modo interativo é `pnpm test:watch`. O Vitest aceita filtros de arquivo/expressão, por exemplo `pnpm test -- src/components/site/SiteHeader.test.tsx`.
 
 ## Relato
 
-Informe comandos realmente executados e resultados. Diferencie testes locais, testes ignorados pelo marcador, checks do CI pendentes e falhas ambientais.
+Informe comandos realmente executados. Diferencie falhas de aplicação, problemas ambientais e verificações que não foram rodadas.
