@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowUpRight, Lightbulb, MessageCircle, Sparkles } from 'lucide-react';
+import { Lightbulb, MessageCircle, Sparkles } from 'lucide-react';
 import { m } from '../paraglide/messages.js';
 import {
   ContactHero,
@@ -56,21 +56,20 @@ function ContactPage() {
           </p>
           <div className="divide-line border-line mt-10 divide-y border-y">
             {features.map(({ icon: Icon, title, text, mark }) => (
-              <div key={mark} className="flex gap-5 py-5">
-                <span className="text-subtle font-mono text-[9px] tracking-widest">
+              <div
+                key={mark}
+                className="grid grid-cols-[1.5rem_2.75rem_minmax(0,1fr)] items-start gap-4 py-5 sm:gap-5"
+              >
+                <span className="text-subtle pt-1.5 font-mono text-[9px] tracking-widest">
                   {mark}
                 </span>
-                <span className="border-line text-blue grid size-10 shrink-0 place-items-center border">
-                  <Icon size={17} />
+                <span className="border-line bg-surface/70 text-blue grid size-11 shrink-0 place-items-center rounded-xl border">
+                  <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0 pt-0.5">
                   <h3 className="text-sm font-semibold">{title}</h3>
-                  <p className="text-muted mt-2 text-xs leading-6">{text}</p>
+                  <p className="text-muted mt-1.5 text-xs leading-6">{text}</p>
                 </div>
-                <ArrowUpRight
-                  className="text-subtle ml-auto shrink-0"
-                  size={15}
-                />
               </div>
             ))}
           </div>
