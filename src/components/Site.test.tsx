@@ -256,7 +256,7 @@ describe('studio banner identity', () => {
 
 describe('contact actions', () => {
   it('renders readable, rounded primary and secondary contact links', () => {
-    render(<ContactEmailCard />);
+    const { container } = render(<ContactEmailCard />);
 
     const primary = screen.getByRole('link', { name: m.contact_send_email() });
     const whatsapp = screen.getByRole('link', { name: m.social_whatsapp() });
@@ -268,6 +268,10 @@ describe('contact actions', () => {
     expect(screen.queryByRole('link', { name: /gmail/i })).toBeNull();
     expect(screen.getByText(m.contact_whatsapp_value())).toBeInTheDocument();
     expect(screen.getByText(m.contact_instagram_value())).toBeInTheDocument();
+    expect(container.querySelector('.divide-y')).toHaveClass(
+      'divide-white/[0.06]',
+    );
+    expect(container.querySelector('.divide-y')).not.toHaveClass('border-y');
     expect(
       screen.getByRole('button', {
         name: m.contact_copy_label({ label: m.social_whatsapp() }),

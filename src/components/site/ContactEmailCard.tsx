@@ -24,7 +24,7 @@ export function ContactEmailCard() {
         <p className="text-muted mt-3 text-sm leading-7">
           {m.contact_card_description()}
         </p>
-        <div className="border-line mt-7 divide-y border-y">
+        <div className="mt-7 divide-y divide-white/[0.06]">
           <ContactValueRow
             label={m.contact_email_label()}
             value={m.contact_email()}
