@@ -280,6 +280,12 @@ describe('about page sections', () => {
     expect(cards).toHaveLength(4);
     expect(cards[0]?.parentElement?.tagName).toBe('SECTION');
     expect(cards[1]?.parentElement?.tagName).toBe('SECTION');
+    expect(cards[0]).toHaveClass(
+      'lg:grid-cols-[minmax(17rem,.3fr)_minmax(0,.7fr)]',
+    );
+    expect(cards[1]).toHaveClass(
+      'lg:grid-cols-[minmax(0,.7fr)_minmax(17rem,.3fr)]',
+    );
     expect(cards[0]?.children[0]).not.toHaveClass('lg:order-2');
     expect(cards[1]?.children[0]).toHaveClass('lg:order-2');
   });

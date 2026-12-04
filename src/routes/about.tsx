@@ -54,10 +54,15 @@ export function AboutPage() {
         {sections.map(
           ({ number, label, title, paragraphs, quote, color }, index) => {
             const reverse = index % 2 === 1;
+            const columns = reverse
+              ? 'lg:grid-cols-[minmax(0,.7fr)_minmax(17rem,.3fr)]'
+              : 'lg:grid-cols-[minmax(17rem,.3fr)_minmax(0,.7fr)]';
 
             return (
               <section key={number} className="px-5 py-8 sm:px-8 sm:py-10">
-                <article className="border-line bg-surface mx-auto grid max-w-[1160px] overflow-hidden rounded-[1.5rem] border shadow-2xl shadow-black/20 lg:min-h-[28rem] lg:grid-cols-[minmax(17rem,.3fr)_minmax(0,.7fr)]">
+                <article
+                  className={`border-line bg-surface mx-auto grid max-w-[1160px] overflow-hidden rounded-[1.5rem] border shadow-2xl shadow-black/20 lg:min-h-[28rem] ${columns}`}
+                >
                   <div
                     className={`relative flex min-h-72 flex-col justify-between overflow-hidden p-7 text-white sm:p-10 ${color} ${reverse ? 'lg:order-2' : ''}`}
                   >
