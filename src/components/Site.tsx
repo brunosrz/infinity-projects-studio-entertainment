@@ -8,7 +8,7 @@ import {
   MoveUpRight,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m } from '../paraglide/messages.js';
 import { getLocale, localizeHref } from '../paraglide/runtime.js';
 
@@ -21,12 +21,18 @@ const paths = {
 
 type PageKey = keyof typeof paths;
 
-export function BrandMark({ compact = false }: { compact?: boolean }) {
+export function BrandMark({
+  compact = false,
+  className = '',
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   return (
     <span
       aria-label="IP"
       role="img"
-      className={`brand-mark ${compact ? 'brand-mark-compact' : ''}`}
+      className={`brand-mark ${compact ? 'brand-mark-compact' : ''} ${className}`}
     >
       <svg aria-hidden="true" viewBox="0 0 64 64">
         <path
@@ -42,47 +48,64 @@ export function SiteHeader({ active }: { active: PageKey }) {
   const locale = getLocale();
   const otherLocale = locale === 'pt' ? 'en' : 'pt';
   const [menuOpen, setMenuOpen] = useState(false);
-  const navItems: { key: PageKey; label: string }[] = [
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const navItems: { key: Exclude<PageKey, 'contact'>; label: string }[] = [
     { key: 'home', label: m.nav_home() },
     { key: 'games', label: m.nav_games() },
     { key: 'about', label: m.nav_about() },
-    { key: 'contact', label: m.nav_contact() },
   ];
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function closeMenuOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    }
+
+    window.addEventListener('keydown', closeMenuOnEscape);
+    return () => window.removeEventListener('keydown', closeMenuOnEscape);
+  }, [menuOpen]);
 
   return (
     <header className="border-line bg-page/80 sticky top-0 z-30 border-b backdrop-blur-xl">
-      <div className="mx-auto flex min-h-16 max-w-[1160px] items-center justify-between px-4 sm:min-h-[72px] sm:px-8">
+      <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-[1160px] items-center justify-between sm:h-[72px]">
         <a
           href={localizeHref('/')}
           aria-label={m.site_logo_aria()}
           className="flex items-center gap-2.5"
         >
           <BrandMark />
-          <span className="flex flex-col leading-none">
-            <span className="font-sans text-[.95rem] font-bold tracking-[-.04em]">
-              INFINITY PROJECTS
-            </span>
-            <span className="text-subtle mt-1 text-[9px] tracking-[.2em]">
-              STUDIO ENTERTAINMENT
-            </span>
+          <span className="font-sans text-[.95rem] font-bold tracking-[-.04em]">
+            Infinity Projects
           </span>
         </a>
         <nav
           aria-label={m.footer_navigation()}
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-1 md:flex"
         >
           {navItems.map((item) => (
             <a
               key={item.key}
               href={localizeHref(paths[item.key])}
               aria-current={active === item.key ? 'page' : undefined}
-              className={`hover:text-blue text-xs font-medium tracking-normal transition-colors ${active === item.key ? 'text-blue' : 'text-muted'}`}
+              className={`hover:text-ink rounded-[.55rem] px-3 py-2 text-xs font-medium transition-colors ${active === item.key ? 'text-ink' : 'text-muted'}`}
             >
               {item.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <a
+            href={localizeHref(paths.contact)}
+            aria-current={active === 'contact' ? 'page' : undefined}
+            className="bg-blue hover:bg-blue-hover text-page hidden min-h-[46px] items-center gap-1 rounded-[.6rem] px-4 py-3 text-xs font-semibold transition md:inline-flex"
+          >
+            {m.nav_contact()}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
           <a
             href={localizeHref(paths[active], { locale: otherLocale })}
             aria-label={m.language_switch_aria({
@@ -101,11 +124,12 @@ export function SiteHeader({ active }: { active: PageKey }) {
           </a>
           <button
             type="button"
+            ref={menuToggleRef}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? m.nav_close_menu() : m.nav_open_menu()}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="border-line text-muted grid size-10 place-items-center rounded-[.6rem] border md:hidden"
+            className="border-line text-muted grid size-[38px] place-items-center rounded-[.6rem] border md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -121,11 +145,19 @@ export function SiteHeader({ active }: { active: PageKey }) {
             key={item.key}
             href={localizeHref(paths[item.key])}
             onClick={() => setMenuOpen(false)}
-            className={`min-h-11 rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
+            className={`flex min-h-11 items-center rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-ink' : 'text-muted'}`}
           >
             {item.label}
           </a>
         ))}
+        <a
+          href={localizeHref(paths.contact)}
+          onClick={() => setMenuOpen(false)}
+          className="bg-blue hover:bg-blue-hover text-page mt-1 flex min-h-11 items-center justify-between rounded-[.6rem] px-4 py-3 text-sm font-semibold"
+        >
+          {m.nav_contact()}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </nav>
     </header>
   );
@@ -134,11 +166,11 @@ export function SiteHeader({ active }: { active: PageKey }) {
 export function SiteFooter() {
   return (
     <footer className="border-line border-t">
-      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-5 px-4 py-6 sm:flex-row sm:items-center sm:px-8">
+      <div className="mx-auto flex w-[calc(100%-2rem)] max-w-[1160px] flex-col items-start justify-between gap-5 py-6 sm:flex-row sm:items-center">
         <a href={localizeHref('/')} className="flex items-center gap-2.5">
           <BrandMark compact />
           <span className="font-sans text-sm font-bold tracking-[-.04em]">
-            INFINITY PROJECTS
+            Infinity Projects
           </span>
         </a>
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>

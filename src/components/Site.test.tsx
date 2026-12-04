@@ -7,6 +7,18 @@ import { HomePage } from '../routes/index';
 import { ContactEmailCard, SiteHeader, SiteLayout } from './Site';
 
 describe('site header', () => {
+  it('matches the one-line wordmark and prominent contact link', () => {
+    render(<SiteHeader active="home" />);
+
+    expect(
+      screen.getByRole('link', { name: m.site_logo_aria() }),
+    ).toHaveTextContent('Infinity Projects');
+    expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveClass(
+      'bg-blue',
+      'text-page',
+    );
+  });
+
   it('renders the Bruno-style IP monogram without an image badge', () => {
     render(<SiteHeader active="home" />);
     const mark = screen.getByRole('img', { name: 'IP' });
@@ -46,6 +58,18 @@ describe('site header', () => {
     ).toHaveAttribute('aria-expanded', 'true');
   });
 
+  it('closes mobile navigation with Escape and restores focus to the toggle', async () => {
+    const user = userEvent.setup();
+    render(<SiteHeader active="home" />);
+    const toggle = screen.getByRole('button', { name: m.nav_open_menu() });
+
+    await user.click(toggle);
+    await user.keyboard('{Escape}');
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+  });
+
   it('has no axe accessibility violations in the shared page shell', async () => {
     const { container } = render(
       <SiteLayout active="home">
@@ -68,11 +92,23 @@ describe('home hero actions', () => {
       name: m.home_hero_primary(),
     });
     const secondary = screen.getByRole('link', {
-      name: m.home_hero_about(),
+      name: m.home_hero_secondary(),
     });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
     expect(secondary).toHaveClass('rounded-[.6rem]');
+  });
+
+  it('presents the studio terminal and localized project overview', () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByText(m.home_hero_terminal_command()),
+    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent(m.home_hero_terminal_line1());
+    expect(
+      screen.getByRole('region', { name: m.home_proof_aria() }),
+    ).toBeInTheDocument();
   });
 });
 
