@@ -4,16 +4,25 @@ import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { m } from '../paraglide/messages.js';
 import { HomePage } from '../routes/index';
-import { ContactEmailCard, SiteHeader, SiteLayout } from './Site';
+import { ContactEmailCard, SiteFooter, SiteHeader, SiteLayout } from './Site';
 
 describe('site header', () => {
-  it('matches the one-line wordmark and prominent contact link', () => {
+  it('renders the original three-line wordmark without translating it', () => {
     render(<SiteHeader active="home" />);
 
     const wordmark = screen.getByRole('link', { name: m.site_logo_aria() });
-    expect(wordmark).toHaveTextContent('Infinity Projects');
-    expect(wordmark.querySelector('.notranslate')).toHaveTextContent(
-      'Infinity Projects',
+    const brandLines = Array.from(
+      wordmark.querySelectorAll('.brand-wordmark > span'),
+    ).map((line) => line.textContent);
+
+    expect(brandLines).toEqual([
+      'INFINITY',
+      'PROJECTS',
+      'STUDIO ENTERTAINMENT',
+    ]);
+    expect(wordmark.querySelector('.brand-wordmark')).toHaveAttribute(
+      'translate',
+      'no',
     );
     expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveClass(
       'bg-blue',
@@ -22,11 +31,12 @@ describe('site header', () => {
     );
   });
 
-  it('renders the Bruno-style IP monogram without an image badge', () => {
-    render(<SiteHeader active="home" />);
-    const mark = screen.getByRole('img', { name: 'IP' });
-    expect(mark).toHaveClass('brand-mark');
-    expect(mark).toHaveTextContent('IP');
+  it('reuses the original three-line wordmark in the footer', () => {
+    const { container } = render(<SiteFooter />);
+    const wordmark = container.querySelector('.brand-wordmark');
+
+    expect(wordmark).toHaveClass('brand-wordmark-compact');
+    expect(wordmark).toHaveTextContent('INFINITYPROJECTSSTUDIO ENTERTAINMENT');
   });
 
   it('provides the PT / EN switch and preserves the current route', () => {

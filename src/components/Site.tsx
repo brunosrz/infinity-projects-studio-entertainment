@@ -21,21 +21,17 @@ const paths = {
 
 type PageKey = keyof typeof paths;
 
-export function BrandMark({
-  compact = false,
-  className = '',
-}: {
-  compact?: boolean;
-  className?: string;
-}) {
+export function BrandWordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      aria-label="IP"
-      role="img"
       translate="no"
-      className={`brand-mark ${compact ? 'brand-mark-compact' : ''} ${className}`}
+      className={`notranslate brand-wordmark ${compact ? 'brand-wordmark-compact' : ''}`}
     >
-      IP
+      <span className="brand-wordmark-line">INFINITY</span>
+      <span className="brand-wordmark-line brand-wordmark-projects">
+        PROJECTS
+      </span>
+      <span className="brand-wordmark-subtitle">STUDIO ENTERTAINMENT</span>
     </span>
   );
 }
@@ -73,13 +69,7 @@ export function SiteHeader({ active }: { active: PageKey }) {
           aria-label={m.site_logo_aria()}
           className="flex items-center gap-2.5"
         >
-          <BrandMark />
-          <span
-            translate="no"
-            className="notranslate font-sans text-[.95rem] font-bold tracking-[-.04em]"
-          >
-            Infinity Projects
-          </span>
+          <BrandWordmark />
         </a>
         <nav
           aria-label={m.footer_navigation()}
@@ -167,13 +157,7 @@ export function SiteFooter() {
     <footer className="border-line border-t">
       <div className="mx-auto flex w-[calc(100%-2rem)] max-w-[1160px] flex-col items-start justify-between gap-5 py-6 sm:flex-row sm:items-center">
         <a href={localizeHref('/')} className="flex items-center gap-2.5">
-          <BrandMark compact />
-          <span
-            translate="no"
-            className="notranslate font-sans text-sm font-bold tracking-[-.04em]"
-          >
-            Infinity Projects
-          </span>
+          <BrandWordmark compact />
         </a>
         <p className="text-subtle text-xs">{m.footer_tagline()}</p>
         <div className="text-subtle flex items-center gap-4 text-xs">

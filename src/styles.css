@@ -100,27 +100,44 @@ a:focus-visible {
   background: var(--blue);
 }
 
-.brand-mark {
-  display: inline-grid;
-  width: 28px;
-  height: 28px;
+.brand-wordmark {
+  display: inline-flex;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(51, 153, 255, 0.38);
-  border-radius: 8px;
-  background: var(--blue-soft);
-  color: #72bcff;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.9;
 }
 
-.brand-mark-compact {
-  width: 25px;
-  height: 25px;
-  font-size: 0.8rem;
+.brand-wordmark-line {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.brand-wordmark-projects {
+  color: #00c9ff;
+}
+
+.brand-wordmark-subtitle {
+  margin-top: 0.28rem;
+  color: #8497aa;
+  font-family: var(--font-sans);
+  font-size: 0.4rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-wordmark-compact .brand-wordmark-line {
+  font-size: 1rem;
+}
+
+.brand-wordmark-compact .brand-wordmark-subtitle {
+  margin-top: 0.22rem;
+  font-size: 0.33rem;
 }
 
 .locale-toggle {
