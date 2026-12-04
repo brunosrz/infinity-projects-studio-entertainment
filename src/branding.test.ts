@@ -11,9 +11,8 @@ describe('Infinity Projects brand assets', () => {
     expect(favicon).toContain('viewBox="0 0 64 64"');
     expect(favicon).toContain('x="7.5" y="7.5" width="49" height="49" rx="13"');
     expect(favicon).toContain('stroke="#174b7e"');
-    expect(favicon).toContain('fill="#70bdff"');
-    expect(favicon).toContain('fill="#70bdff"');
-    expect(favicon).toContain('h7.5v3h-2v26');
+    expect(favicon).toContain('font-family="monospace"');
+    expect(favicon).toContain('>IP</text>');
   });
 
   it.each(['pt', 'en'] as const)(
@@ -24,7 +23,8 @@ describe('Infinity Projects brand assets', () => {
         'utf8',
       );
 
-      expect(card).toContain('h7.5v3h-2v26');
+      expect(card).toContain('font-family="monospace"');
+      expect(card).toContain('>IP</text>');
       expect(card).toContain('#70bdff');
       expect(card).toContain('#3399ff');
     },

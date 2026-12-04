@@ -66,7 +66,7 @@ def social_card(locale: str, copy: SocialCopy) -> str:
   <circle cx="940" cy="315" r="205" fill="#111113" fill-opacity=".32" stroke="#3399ff" stroke-opacity=".28" stroke-width="2"/>
   <circle cx="940" cy="315" r="172" fill="none" stroke="#a1a1aa" stroke-opacity=".15" stroke-width="2" stroke-dasharray="3 12"/>
   <rect x="780" y="155" width="320" height="320" rx="65" fill="#111113" stroke="#174b7e" stroke-width="2"/>
-  <path transform="translate(780 155) scale(5)" d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z" fill="#70bdff"/>
+  <text transform="translate(780 155) scale(5)" x="32" y="42" text-anchor="middle" fill="#70bdff" font-family="monospace" font-size="35" font-weight="500" letter-spacing="-1.4">IP</text>
   <circle cx="940" cy="83" r="6" fill="#3399ff"/><circle cx="1152" cy="315" r="5" fill="#70bdff"/><circle cx="728" cy="315" r="5" fill="#3399ff"/>
   <path d="M940 83v27m212 205h-27M728 315h27" stroke="#3399ff" stroke-opacity=".38" stroke-dasharray="4 7"/>
   <text x="82" y="125" fill="#70bdff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">INFINITY PROJECTS</text>
@@ -85,7 +85,7 @@ def favicon() -> str:
     return '''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Infinity Projects</title>
   <rect x="7.5" y="7.5" width="49" height="49" rx="13" fill="#111113" stroke="#174b7e"/>
-  <path d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z" fill="#70bdff"/>
+  <text x="32" y="42" text-anchor="middle" fill="#70bdff" font-family="monospace" font-size="35" font-weight="500" letter-spacing="-1.4">IP</text>
 </svg>
 '''
 

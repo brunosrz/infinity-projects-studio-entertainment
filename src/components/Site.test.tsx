@@ -10,9 +10,11 @@ describe('site header', () => {
   it('matches the one-line wordmark and prominent contact link', () => {
     render(<SiteHeader active="home" />);
 
-    expect(
-      screen.getByRole('link', { name: m.site_logo_aria() }),
-    ).toHaveTextContent('Infinity Projects');
+    const wordmark = screen.getByRole('link', { name: m.site_logo_aria() });
+    expect(wordmark).toHaveTextContent('Infinity Projects');
+    expect(wordmark.querySelector('.notranslate')).toHaveTextContent(
+      'Infinity Projects',
+    );
     expect(screen.getByRole('link', { name: m.nav_contact() })).toHaveClass(
       'bg-blue',
       'text-page',
@@ -23,7 +25,7 @@ describe('site header', () => {
     render(<SiteHeader active="home" />);
     const mark = screen.getByRole('img', { name: 'IP' });
     expect(mark).toHaveClass('brand-mark');
-    expect(mark.querySelector('svg')).toHaveAttribute('viewBox', '0 0 64 64');
+    expect(mark).toHaveTextContent('IP');
   });
 
   it('provides the PT / EN switch and preserves the current route', () => {

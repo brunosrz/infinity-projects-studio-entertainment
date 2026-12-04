@@ -32,14 +32,10 @@ export function BrandMark({
     <span
       aria-label="IP"
       role="img"
+      translate="no"
       className={`brand-mark ${compact ? 'brand-mark-compact' : ''} ${className}`}
     >
-      <svg aria-hidden="true" viewBox="0 0 64 64">
-        <path
-          d="M18 16h7.5v3h-2v26h2v3H18v-3h2V19h-2zm11 0h8c7 0 11 4.6 11 11s-4 11-11 11h-3.8v10H29V16zm4.2 4v14h3.5c4.3 0 6.8-2.2 6.8-7s-2.5-7-6.8-7h-3.5z"
-          fill="currentColor"
-        />
-      </svg>
+      IP
     </span>
   );
 }
@@ -78,7 +74,10 @@ export function SiteHeader({ active }: { active: PageKey }) {
           className="flex items-center gap-2.5"
         >
           <BrandMark />
-          <span className="font-sans text-[.95rem] font-bold tracking-[-.04em]">
+          <span
+            translate="no"
+            className="notranslate font-sans text-[.95rem] font-bold tracking-[-.04em]"
+          >
             Infinity Projects
           </span>
         </a>
@@ -169,7 +168,10 @@ export function SiteFooter() {
       <div className="mx-auto flex w-[calc(100%-2rem)] max-w-[1160px] flex-col items-start justify-between gap-5 py-6 sm:flex-row sm:items-center">
         <a href={localizeHref('/')} className="flex items-center gap-2.5">
           <BrandMark compact />
-          <span className="font-sans text-sm font-bold tracking-[-.04em]">
+          <span
+            translate="no"
+            className="notranslate font-sans text-sm font-bold tracking-[-.04em]"
+          >
             Infinity Projects
           </span>
         </a>
