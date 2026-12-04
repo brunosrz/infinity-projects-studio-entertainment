@@ -2,30 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://infinity.brunosrz.com/</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://infinity.brunosrz.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/" />
   </url>
   <url>
     <loc>https://infinity.brunosrz.com/games</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://infinity.brunosrz.com/pt/games" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/games" />
     <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/games" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/games" />
   </url>
   <url>
     <loc>https://infinity.brunosrz.com/about</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://infinity.brunosrz.com/pt/about" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/about" />
   </url>
   <url>
     <loc>https://infinity.brunosrz.com/contact</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://infinity.brunosrz.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://infinity.brunosrz.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://infinity.brunosrz.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://infinity.brunosrz.com/contact" />
   </url>
-  <url><loc>https://infinity.brunosrz.com/pt/</loc><xhtml:link rel="canonical" href="https://infinity.brunosrz.com/" /></url>
-  <url><loc>https://infinity.brunosrz.com/pt/games</loc><xhtml:link rel="canonical" href="https://infinity.brunosrz.com/games" /></url>
-  <url><loc>https://infinity.brunosrz.com/pt/about</loc><xhtml:link rel="canonical" href="https://infinity.brunosrz.com/about" /></url>
-  <url><loc>https://infinity.brunosrz.com/pt/contact</loc><xhtml:link rel="canonical" href="https://infinity.brunosrz.com/contact" /></url>
 </urlset>

@@ -6,9 +6,8 @@ import {
 } from '@tanstack/react-router';
 import { getLocale } from '../paraglide/runtime.js';
 import { m } from '../paraglide/messages.js';
+import { siteUrl } from '../utils/page-meta';
 import '../styles.css';
-
-const siteUrl = 'https://infinity.brunosrz.com';
 
 export const Route = createRootRoute({
   head: () => {
@@ -31,19 +30,33 @@ export const Route = createRootRoute({
           property: 'og:site_name',
           content: 'Infinity Projects Studio Entertainment',
         },
-        { property: 'og:locale', content: isEnglish ? 'en_US' : 'pt_BR' },
-        {
-          property: 'og:locale:alternate',
-          content: isEnglish ? 'pt_BR' : 'en_US',
-        },
-        {
-          property: 'og:locale:alternate',
-          content: isEnglish ? 'pt_BR' : 'en_US',
-        },
-        { name: 'twitter:card', content: 'summary' },
       ],
       links: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '16x16',
+          href: '/favicon-16x16.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '32x32',
+          href: '/favicon-32x32.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '48x48',
+          href: '/favicon-48x48.png',
+        },
+        {
+          rel: 'apple-touch-icon',
+          sizes: '180x180',
+          href: '/apple-touch-icon.png',
+        },
         { rel: 'manifest', href: `/site-${locale}.webmanifest` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {
@@ -69,6 +82,26 @@ export const Route = createRootRoute({
                 name: 'Infinity Projects Studio Entertainment',
                 description: m.home_meta_description(),
                 inLanguage: isEnglish ? 'en' : 'pt-BR',
+                publisher: { '@id': `${siteUrl}/#organization` },
+              },
+              {
+                '@type': 'Organization',
+                '@id': `${siteUrl}/#organization`,
+                name: 'Infinity Projects Studio Entertainment',
+                url: `${siteUrl}/`,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${siteUrl}/favicon-512x512.png`,
+                  width: 512,
+                  height: 512,
+                },
+                email: 'projects.entertainment01@gmail.com',
+                contactPoint: {
+                  '@type': 'ContactPoint',
+                  contactType: 'general inquiries',
+                  email: 'projects.entertainment01@gmail.com',
+                  availableLanguage: ['Portuguese', 'English'],
+                },
               },
             ],
           }),
@@ -81,7 +114,7 @@ export const Route = createRootRoute({
 
 function RootDocument() {
   return (
-    <html lang={getLocale()}>
+    <html lang={getLocale() === 'pt' ? 'pt-BR' : 'en'}>
       <head>
         <HeadContent />
       </head>
