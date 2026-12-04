@@ -108,6 +108,11 @@ describe('home hero actions', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'IMAGINE.CREATE.EXPERIENCE.',
     );
+    expect(screen.getByText(m.home_hero_title_create())).toHaveClass(
+      'bg-gradient-to-r',
+      'bg-clip-text',
+      'text-transparent',
+    );
     expect(document.body).toHaveTextContent('∞');
     expect(document.body).not.toHaveTextContent(
       'DO CONCEITO À EXPERIÊNCIA JOGÁVEL',

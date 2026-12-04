@@ -36,7 +36,9 @@ export function HomePage() {
             <h1 className="font-display mt-6 text-[clamp(3.8rem,7.4vw,6.8rem)] leading-[.86] font-bold tracking-[-.035em]">
               {m.home_hero_title_imagine()}
               <br />
-              <span className="text-blue">{m.home_hero_title_create()}</span>
+              <span className="bg-gradient-to-r from-[#00c9ff] to-[#3399ff] bg-clip-text text-transparent">
+                {m.home_hero_title_create()}
+              </span>
               <br />
               {m.home_hero_title_experience()}
             </h1>
