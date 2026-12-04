@@ -129,7 +129,15 @@ describe('home hero actions', () => {
       'bg-clip-text',
       'text-transparent',
     );
-    expect(document.body).toHaveTextContent('IP');
+    expect(screen.getByText('IP')).toHaveClass(
+      'font-sans',
+      'font-extrabold',
+      'tracking-[.045em]',
+    );
+    expect(screen.getByText('IP').parentElement).not.toHaveClass(
+      'border',
+      'bg-surface/90',
+    );
     expect(document.body).toHaveTextContent(m.home_hero_art_caption());
     expect(document.body).not.toHaveTextContent(
       'DO CONCEITO À EXPERIÊNCIA JOGÁVEL',

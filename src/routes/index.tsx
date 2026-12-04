@@ -76,11 +76,10 @@ export function HomePage() {
               aria-hidden="true"
               className="border-blue/20 absolute inset-[29%] rounded-full border"
             />
-            <div className="border-blue/20 bg-surface/90 relative grid size-[48%] place-items-center border shadow-[0_20px_90px_rgba(0,0,0,.45)] backdrop-blur">
-              <div className="border-line absolute inset-3 border" />
+            <div className="relative grid size-[48%] place-items-center">
               <span
                 aria-hidden="true"
-                className="text-blue-strong/10 font-sans text-[clamp(7rem,20vw,11rem)] leading-[.8] font-black tracking-[-.12em]"
+                className="text-blue-strong/10 font-sans text-[clamp(7rem,20vw,11rem)] leading-[.8] font-extrabold tracking-[.045em]"
               >
                 IP
               </span>
