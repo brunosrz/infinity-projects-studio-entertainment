@@ -64,7 +64,7 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
               key={item.id}
               href={item.href}
               aria-current={active === item.key ? 'page' : undefined}
-              className={`hover:text-ink rounded-[.55rem] px-3 py-2 text-xs font-medium transition-colors ${active === item.key ? 'text-ink' : 'text-muted'}`}
+              className={`hover:text-ink rounded-[.55rem] px-3 py-2 text-xs font-medium transition-colors ${active === item.key ? 'text-blue' : 'text-muted'}`}
             >
               {item.label}
             </a>
@@ -110,7 +110,7 @@ export function SiteHeader({ active }: { active: SitePageKey }) {
             key={item.id}
             href={item.href}
             onClick={() => setMenuOpen(false)}
-            className={`flex min-h-11 items-center rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-ink' : 'text-muted'}`}
+            className={`flex min-h-11 items-center rounded-[.55rem] px-4 py-3 text-sm ${active === item.key ? 'bg-card text-blue' : 'text-muted'}`}
           >
             {item.label}
           </a>

@@ -38,7 +38,15 @@ describe('SiteHeader', () => {
     const contact = screen.getByRole('link', { name: m.nav_contact() });
 
     expect(contact).toHaveClass('rounded-[.55rem]', 'px-3', 'py-2');
-    expect(contact).not.toHaveClass('bg-blue');
+    expect(contact).not.toHaveClass('text-blue');
+  });
+
+  it('marks the current desktop navigation link in blue', () => {
+    render(<SiteHeader active="contact" />);
+    const contact = screen.getByRole('link', { name: m.nav_contact() });
+
+    expect(contact).toHaveAttribute('aria-current', 'page');
+    expect(contact).toHaveClass('text-blue');
   });
 
   it('switches language while preserving the current route', () => {
