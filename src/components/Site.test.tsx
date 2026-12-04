@@ -262,12 +262,15 @@ describe('contact actions', () => {
     const whatsapp = screen.getByRole('link', { name: m.social_whatsapp() });
 
     expect(primary).toHaveClass('bg-blue', 'text-page', 'rounded-[.6rem]');
+    expect(primary).toHaveClass('inline-flex', 'items-center', 'gap-2');
+    expect(primary.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     expect(primary).toHaveAttribute('href', expect.stringContaining('mailto:'));
     expect(whatsapp).toHaveClass('rounded-[.6rem]');
     expect(whatsapp).toHaveAttribute('href', 'https://wa.me/5522988154291');
     expect(screen.queryByRole('link', { name: /gmail/i })).toBeNull();
     expect(screen.getByText(m.contact_whatsapp_value())).toBeInTheDocument();
     expect(screen.getByText(m.contact_instagram_value())).toBeInTheDocument();
+    expect(container.firstElementChild).toHaveClass('p-6');
     expect(container.querySelector('.divide-y')).toHaveClass(
       'divide-white/[0.06]',
     );

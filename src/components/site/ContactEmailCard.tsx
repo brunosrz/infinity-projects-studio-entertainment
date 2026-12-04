@@ -6,25 +6,25 @@ import { InstagramMark } from './InstagramMark';
 
 export function ContactEmailCard() {
   return (
-    <div className="border-line bg-surface relative isolate overflow-hidden rounded-[.95rem] border p-7 sm:p-9">
+    <div className="border-line bg-surface relative isolate overflow-hidden rounded-[.95rem] border p-6">
       <div
         aria-hidden="true"
         className="border-blue/15 after:border-blue/10 pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border after:absolute after:inset-7 after:rounded-full after:border"
       />
       <div className="relative z-10">
-        <div className="flex items-center justify-between gap-5">
+        <div className="flex items-center justify-between gap-4">
           <span className="text-blue font-mono text-[9px] tracking-[.25em]">
             {m.contact_card_label()}
           </span>
           <Mail className="text-blue" size={18} />
         </div>
-        <h3 className="font-display mt-7 text-3xl font-bold">
+        <h3 className="font-display mt-6 text-3xl font-bold">
           {m.contact_card_title()}
         </h3>
         <p className="text-muted mt-3 text-sm leading-7">
           {m.contact_card_description()}
         </p>
-        <div className="mt-7 divide-y divide-white/[0.06]">
+        <div className="mt-6 divide-y divide-white/[0.06]">
           <ContactValueRow
             label={m.contact_email_label()}
             value={m.contact_email()}
@@ -39,11 +39,12 @@ export function ContactEmailCard() {
             value={m.contact_instagram_value()}
           />
         </div>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={`mailto:${m.contact_email()}?subject=${encodeURIComponent(m.contact_email_subject())}`}
-            className="bg-blue hover:bg-blue-hover text-page rounded-[.6rem] px-5 py-3 text-[10px] font-bold tracking-[.12em] transition"
+            className="bg-blue hover:bg-blue-hover text-page inline-flex items-center gap-2 rounded-[.6rem] px-4 py-3 text-[10px] font-bold tracking-[.12em] transition"
           >
+            <Mail size={14} aria-hidden="true" />
             {m.contact_send_email()}
           </a>
           <a
@@ -65,7 +66,7 @@ export function ContactEmailCard() {
             {m.social_whatsapp()}
           </a>
         </div>
-        <p className="text-subtle mt-5 text-xs">{m.contact_note()}</p>
+        <p className="text-subtle mt-4 text-xs">{m.contact_note()}</p>
       </div>
     </div>
   );
