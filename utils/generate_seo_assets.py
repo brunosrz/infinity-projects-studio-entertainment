@@ -40,6 +40,11 @@ COPY: dict[str, SocialCopy] = {
 }
 
 
+def ip_glyph() -> str:
+    return '''<path d="M17.5 17h4v30h-4z" fill="#70bdff"/>
+  <path d="M27.5 17h4v3c1.7-2.1 4.1-3.2 7-3.2 5.7 0 9.4 4.4 9.4 10.1 0 5.8-3.8 10.1-9.5 10.1-3 0-5.4-1.2-7-3.5V47h-4V17Zm10.1 16.4c3.8 0 6.2-2.7 6.2-6.4s-2.4-6.4-6.2-6.4c-3.9 0-6.3 2.7-6.3 6.4s2.4 6.4 6.3 6.4Z" fill="#70bdff"/>'''
+
+
 def social_card(locale: str, copy: SocialCopy) -> str:
     title_line_one, title_line_two = (escape(line) for line in copy["title_lines"])
     title = f"{title_line_one} {title_line_two}"
@@ -66,7 +71,7 @@ def social_card(locale: str, copy: SocialCopy) -> str:
   <circle cx="940" cy="315" r="205" fill="#111113" fill-opacity=".32" stroke="#3399ff" stroke-opacity=".28" stroke-width="2"/>
   <circle cx="940" cy="315" r="172" fill="none" stroke="#a1a1aa" stroke-opacity=".15" stroke-width="2" stroke-dasharray="3 12"/>
   <rect x="780" y="155" width="320" height="320" rx="65" fill="#111113" stroke="#174b7e" stroke-width="2"/>
-  <text transform="translate(780 155) scale(5)" x="32" y="42" text-anchor="middle" fill="#70bdff" font-family="monospace" font-size="35" font-weight="500" letter-spacing="-1.4">IP</text>
+  <g transform="translate(780 155) scale(5)">{ip_glyph()}</g>
   <circle cx="940" cy="83" r="6" fill="#3399ff"/><circle cx="1152" cy="315" r="5" fill="#70bdff"/><circle cx="728" cy="315" r="5" fill="#3399ff"/>
   <path d="M940 83v27m212 205h-27M728 315h27" stroke="#3399ff" stroke-opacity=".38" stroke-dasharray="4 7"/>
   <text x="82" y="125" fill="#70bdff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">INFINITY PROJECTS</text>
@@ -82,10 +87,9 @@ def social_card(locale: str, copy: SocialCopy) -> str:
 
 
 def favicon() -> str:
-    return '''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Infinity Projects</title>
-  <rect x="7.5" y="7.5" width="49" height="49" rx="13" fill="#111113" stroke="#174b7e"/>
-  <text x="32" y="42" text-anchor="middle" fill="#70bdff" font-family="monospace" font-size="35" font-weight="500" letter-spacing="-1.4">IP</text>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="7.5" y="7.5" width="49" height="49" rx="13" fill="#111113" stroke="#174b7e" />
+  {ip_glyph()}
 </svg>
 '''
 

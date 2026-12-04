@@ -2,7 +2,8 @@
   "name": "Infinity Projects Studio Entertainment",
   "short_name": "Infinity Projects",
   "description": "Independent studio creating games and interactive experiences.",
-  "start_url": "/",
+  "lang": "en",
+  "start_url": "/en/",
   "display": "standalone",
   "background_color": "#111113",
   "theme_color": "#111113",
@@ -26,5 +27,5 @@
       "purpose": "any"
     }
   ],
-  "scope": "/"
+  "scope": "/en/"
 }
