@@ -17,6 +17,10 @@
   --color-blue-hover: var(--blue-hover);
 }
 
+.font-display {
+  letter-spacing: calc(var(--tw-tracking, 0em) + 0.01em);
+}
+
 * {
   box-sizing: border-box;
 }
