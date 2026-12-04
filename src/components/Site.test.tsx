@@ -297,7 +297,10 @@ describe('about page sections', () => {
     ).toHaveClass('border-[#a6d1ff]/35');
     expect(
       cards[0]?.children[1]?.firstElementChild?.firstElementChild,
-    ).toHaveClass('text-white', 'sm:text-xl');
+    ).toHaveClass('text-white', 'text-base', 'sm:text-lg');
+    expect(
+      cards[0]?.children[1]?.firstElementChild?.lastElementChild,
+    ).toHaveClass('text-xs', 'sm:text-sm');
   });
 });
 

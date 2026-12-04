@@ -86,18 +86,18 @@ export function AboutPage() {
                   >
                     <div className="flex flex-col gap-5">
                       {paragraphs[0] && (
-                        <p className="text-lg leading-relaxed font-medium text-white sm:text-xl">
+                        <p className="text-base leading-relaxed font-medium text-white sm:text-lg">
                           {paragraphs[0]}
                         </p>
                       )}
-                      <div className="text-muted space-y-4 text-sm leading-7 sm:text-base sm:leading-8">
+                      <div className="text-muted space-y-4 text-xs leading-6 sm:text-sm sm:leading-7">
                         {paragraphs.slice(1).map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
                       </div>
                     </div>
                     {quote && (
-                      <blockquote className="border-blue/60 font-display mt-2 border-l-2 pl-4 text-lg leading-snug font-semibold sm:text-xl">
+                      <blockquote className="border-blue/60 font-display mt-2 border-l-2 pl-4 text-base leading-snug font-semibold sm:text-lg">
                         “{quote}”
                       </blockquote>
                     )}
