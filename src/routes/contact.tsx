@@ -58,15 +58,15 @@ function ContactPage() {
             {features.map(({ icon: Icon, title, text, mark }) => (
               <div
                 key={mark}
-                className="grid grid-cols-[1.5rem_2.75rem_minmax(0,1fr)] items-start gap-4 py-5 sm:gap-5"
+                className="grid grid-cols-[1.5rem_2.75rem_minmax(0,1fr)] items-center gap-4 py-4 sm:gap-5"
               >
-                <span className="text-subtle pt-1.5 font-mono text-[9px] tracking-widest">
+                <span className="text-subtle font-mono text-[9px] tracking-widest">
                   {mark}
                 </span>
                 <span className="border-line bg-surface/70 text-blue grid size-11 shrink-0 place-items-center rounded-xl border">
                   <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <div className="min-w-0 pt-0.5">
+                <div className="min-w-0">
                   <h3 className="text-sm font-semibold">{title}</h3>
                   <p className="text-muted mt-1.5 text-xs leading-6">{text}</p>
                 </div>
